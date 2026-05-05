@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Боталы Сапар 🐪</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#FF6B35;--od:#D4501A;--ol:#FFB38A;--o2:#FF8C5A;
+  --y:#FFD93D;--yl:#FFF3B0;--yd:#E6B800;
+  --g:#06D6A0;--gd:#04A87D;--gl:#B8F2E6;
+  --b:#4ECDC4;--bd:#38A89D;--bl:#C7F5F2;
+  --p:#C77DFF;--pd:#9B59B6;--pl:#EED6FF;
+  --r:#FF6B6B;--rd:#E53935;--rl:#FFD0D0;
+  --pk:#FF9FF3;--pkd:#D966E0;
+  --sky:#74B9FF;--skyd:#0984E3;
+  --mint:#55EFC4;
+  --bg:#FFFBF5;--bg2:#FFF3E4;--bg3:#FFE8CC;
+  --tx:#2D1B0E;--tx2:#7A5C3A;--tx3:#B8956A;
+  --w:#FFFFFF;
+  --sh:0 8px 32px rgba(255,107,53,.18);
+  --sh2:0 4px 16px rgba(0,0,0,.10);
+  --ra:24px;--rs:14px;--r6:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:-webkit-fill-available}
+body{
+  font-family:'Fredoka',sans-serif;background:var(--bg);color:var(--tx);
+  min-height:100vh;min-height:-webkit-fill-available;
+  overflow-x:hidden;
+}
+
+/* ── APP SHELL ── */
+#app{width:100%}
+.view{display:none;flex-direction:column;min-height:100vh;min-height:-webkit-fill-available}
+.view.active{display:flex}
+
+/* ── TOPBAR ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:var(--w);
+  border-bottom:2px solid var(--bg3);position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 12px rgba(255,107,53,.08)
+}
+.tb-coins{
+  display:flex;align-items:center;gap:5px;
+  background:var(--yl);border:2.5px solid var(--y);
+  border-radius:50px;padding:5px 14px;
+  font-weight:800;font-size:16px;color:#7A5C00;
+  box-shadow:0 2px 0 var(--yd)
+}
+.tb-lang{
+  background:var(--o);color:white;border:none;border-radius:50px;
+  padding:6px 14px;font-family:'Fredoka',sans-serif;font-weight:600;
+  font-size:13px;cursor:pointer;box-shadow:0 3px 0 var(--od)
+}
+.tb-lang:active{transform:translateY(2px);box-shadow:0 1px 0 var(--od)}
+.tb-back{
+  background:var(--bg2);color:var(--tx);border:2px solid var(--ol);
+  border-radius:50px;padding:7px 16px;font-family:'Fredoka',sans-serif;
+  font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 3px 0 var(--bg3)
+}
+.tb-back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bg3)}
+.tb-title{font-weight:700;font-size:17px;color:var(--o)}
+.snd-btn{
+  background:none;border:2px solid var(--ol);border-radius:50%;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;transition:all .2s
+}
+.snd-btn.mt{opacity:.5;background:var(--bg2)}
+
+/* ── BUTTONS ── */
+.btn{
+  -webkit-appearance:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--o);color:white;border:none;border-radius:50px;
+  padding:15px 32px;font-family:'Fredoka',sans-serif;font-weight:700;
+  font-size:18px;cursor:pointer;
+  box-shadow:0 5px 0 var(--od),0 8px 20px rgba(255,107,53,.3);
+  transition:transform .15s,box-shadow .15s;width:100%
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--od),0 4px 10px rgba(255,107,53,.2)}
+.btn-g{background:var(--g);box-shadow:0 5px 0 var(--gd),0 8px 20px rgba(6,214,160,.3)}
+.btn-g:active{box-shadow:0 1px 0 var(--gd),0 4px 10px rgba(6,214,160,.2)}
+.btn-y{background:var(--y);color:var(--tx);box-shadow:0 5px 0 var(--yd),0 8px 20px rgba(255,217,61,.3)}
+.btn-y:active{box-shadow:0 1px 0 var(--yd)}
+.btn-out{background:var(--w);color:var(--o);border:2.5px solid var(--o);box-shadow:0 4px 0 var(--ol)}
+.btn-out:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)}
+.btn-sm{padding:10px 20px;font-size:15px}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%);
+  background:var(--g);color:white;border-radius:50px;padding:10px 24px;
+  font-weight:700;font-size:15px;z-index:9999;opacity:0;
+  transition:opacity .3s;pointer-events:none;white-space:nowrap;
+  max-width:92vw;text-align:center;box-shadow:0 4px 20px rgba(6,214,160,.4)
+}
+.toast.show{opacity:1}
+.toast.er{background:var(--r);box-shadow:0 4px 20px rgba(255,107,107,.4)}
+.toast.info{background:var(--b);box-shadow:0 4px 20px rgba(78,205,196,.4)}
+
+/* ── PROGRESS BAR TOP ── */
+.pbar-top{height:4px;background:var(--o);position:fixed;top:0;left:0;z-index:9998;transition:width 1s linear,background .5s}
+
+/* ── SCORE BAR ── */
+.sbar{
+  display:flex;justify-content:space-around;align-items:center;
+  background:var(--w);border-radius:var(--rs);padding:10px 14px;
+  border:2px solid var(--bg3);box-shadow:var(--sh2)
+}
+.si{text-align:center}
+.sv{font-size:20px;font-weight:800;color:var(--o)}
+.sl{font-size:10px;color:var(--tx3);font-weight:600;margin-top:1px}
+
+/* ── CARD ── */
+.card{background:var(--w);border-radius:var(--ra);border:2px solid var(--bg3);box-shadow:var(--sh2)}
+.card-orange{border-color:var(--ol);box-shadow:var(--sh)}
+.card-green{border-color:var(--gl);box-shadow:0 4px 20px rgba(6,214,160,.15)}
+
+/* ── MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(45,27,14,.6);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;z-index:9990;padding:20px
+}
+.modal-card{
+  background:var(--w);border-radius:var(--ra);border:3px solid var(--o);
+  padding:24px;max-width:340px;width:100%;text-align:center;
+  display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 20px 60px rgba(255,107,53,.25)
+}
+
+/* ── ANIMATIONS ── */
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes starPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.ab{animation:bounce 2s ease infinite}
+.aw{animation:wiggle .5s ease}
+.ap{animation:pop .35s ease forwards}
+.afu{animation:fadeUp .4s ease forwards}
+.hid{display:none!important}
+
+/* ╔══════════════════════════════════════╗
+   ║          ONBOARDING                  ║
+   ╚══════════════════════════════════════╝ */
+#v-onboard{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(160deg,#FFF8EE 0%,#FFE8CC 50%,#FFD9AA 100%);
+  align-items:center;justify-content:center;padding:20px;gap:18px;min-height:100vh
+}
+.onb-bubble{
+  background:var(--w);border:2.5px solid var(--ol);border-radius:20px;
+  padding:13px 18px;font-size:14px;font-weight:600;color:var(--tx);
+  text-align:center;line-height:1.5;max-width:300px;position:relative;
+  box-shadow:0 4px 16px rgba(255,107,53,.12)
+}
+.onb-bubble::after{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  border:12px solid transparent;border-top-color:var(--ol)}
+.onb-bubble::before{content:'';position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);
+  border:10px solid transparent;border-top-color:var(--w);z-index:1}
+.onb-form{
+  background:var(--w);border-radius:var(--ra);padding:22px;
+  width:100%;max-width:380px;box-shadow:0 12px 40px rgba(255,107,53,.18);
+  display:flex;flex-direction:column;gap:16px;
+  border:2px solid var(--ol)
+}
+.flbl{font-weight:700;font-size:14px;color:var(--tx2);margin-bottom:5px;display:block}
+.finp{
+  width:100%;padding:13px 16px;border:2.5px solid var(--ol);border-radius:var(--rs);
+  font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:var(--tx);outline:none;
+  transition:border-color .2s,box-shadow .2s;background:var(--bg)
+}
+.finp:focus{border-color:var(--o);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+.agegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.abtn{
+  -webkit-appearance:none;
+  touch-action:manipulation;
+  user-select:none;
+  background:var(--bg2);border:2.5px solid var(--ol);border-radius:12px;
+  padding:11px 4px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;
+  cursor:pointer;text-align:center;transition:all .2s;color:var(--tx);
+  box-shadow:0 3px 0 var(--bg3)
+}
+.abtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bg3)}
+.abtn.sel{background:var(--o);border-color:var(--od);color:white;transform:scale(1.08);box-shadow:0 3px 0 var(--od)}
+
+/* ╔══════════════════════════════════════╗
+   ║              MAP                     ║
+   ╚══════════════════════════════════════╝ */
+#v-map{background:var(--bg)}
+.map-scroll{flex:1;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.map-kz{
+  background:linear-gradient(135deg,#D4F5E9 0%,#B8EDD6 50%,#C8F0E0 100%);
+  border:3px solid #8DD4B8;border-radius:var(--ra);padding:16px 10px;
+  position:relative;box-shadow:inset 0 2px 8px rgba(0,0,0,.06)
+}
+.map-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(4,auto);gap:10px
+}
+.map-loc{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.map-loc:active .map-pin{transform:scale(.92)}
+.map-pin{
+  width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:26px;border:3px solid white;box-shadow:0 5px 16px rgba(0,0,0,.18);
+  position:relative;transition:transform .2s,box-shadow .2s;background:white
+}
+.map-pin:hover{transform:scale(1.1);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.map-pin.locked{background:#DDD;filter:grayscale(1);cursor:default;opacity:.7}
+.map-pin.done{background:var(--yl);border-color:var(--y)}
+.map-pin.done::after{
+  content:'✓';position:absolute;top:-5px;right:-5px;background:var(--g);color:white;
+  border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;border:2px solid white
+}
+.mloc-name{font-size:11px;font-weight:700;color:var(--tx);text-align:center;line-height:1.2}
+.mloc-sub{font-size:9px;color:var(--tx2);text-align:center}
+
+.streak-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;background:var(--w);border-bottom:2px solid var(--bg3)
+}
+.sdays{display:flex;gap:5px}
+.sd{
+  width:28px;height:28px;border-radius:50%;background:var(--bg2);
+  border:2px solid var(--ol);display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:800;color:var(--tx2)
+}
+.sd.dn{background:var(--o);border-color:var(--od);color:white}
+.sd.td{background:var(--y);border-color:var(--yd);color:#5A3D00}
+
+.prog-wrap{background:var(--w);border-top:2px solid var(--bg3);padding:10px 14px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:5px}
+.prog-bar{background:var(--bg2);border-radius:50px;height:12px;overflow:hidden;border:1.5px solid var(--bg3)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--o),var(--y));border-radius:50px;transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+.badges-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.badge{
+  background:var(--yl);border:2px solid var(--y);border-radius:50px;
+  padding:3px 10px;font-size:11px;font-weight:700;color:#7A6000;
+  box-shadow:0 2px 0 var(--yd)
+}
+.badge.lk{background:var(--bg2);border-color:#CCC;color:#AAA;box-shadow:none}
+
+.float-nav{position:fixed;bottom:16px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:200}
+.fbtn{
+  width:52px;height:52px;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.22);transition:transform .2s
+}
+.fbtn:active{transform:scale(.9)}
+
+/* ╔══════════════════════════════════════╗
+   ║            GAME VIEW                 ║
+   ╚══════════════════════════════════════╝ */
+#v-game{background:var(--bg)}
+.game-hdr{
+  background:var(--w);padding:10px 14px;border-bottom:2px solid var(--bg3);
+  display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50
+}
+.game-ta{flex:1}
+.game-title{font-size:16px;font-weight:700;color:var(--tx)}
+.game-sub{font-size:11px;color:var(--tx2)}
+.gbody{flex:1;padding:14px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* ── GAME 1: MEMORY ── */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border-radius:12px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.mc.flp{transform:rotateY(180deg)}
+.mc-f,.mc-b{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-size:28px}
+.mc-f{background:linear-gradient(135deg,var(--o),var(--od));border:3px solid white;box-shadow:0 3px 10px rgba(255,107,53,.3)}
+.mc-f::after{content:'⭐';font-size:18px;opacity:.4}
+.mc-b{background:white;transform:rotateY(180deg);border:3px solid var(--ol);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.mc.mtch .mc-b{background:var(--gl);border-color:var(--g)}
+
+/* ── GAME 2: WORDS ── */
+.word-hero{
+  background:linear-gradient(135deg,var(--yl),#FFF0A0);
+  border-radius:var(--ra);border:2.5px solid var(--y);padding:20px;
+  text-align:center;box-shadow:0 4px 20px rgba(255,217,61,.2)
+}
+.word-kaz{font-size:44px;font-weight:700;color:var(--od);letter-spacing:2px}
+.word-cat{font-size:13px;color:var(--tx2);font-weight:600;margin-top:3px}
+.word-drop{
+  min-height:58px;border:3px dashed var(--ol);border-radius:var(--rs);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:var(--tx3);background:var(--bg);
+  transition:all .2s;margin:0 auto;padding:0 14px
+}
+.word-drop.dov{border-color:var(--o);background:rgba(255,107,53,.08)}
+.word-drop.ok{border-color:var(--g);border-style:solid;background:var(--gl);color:var(--gd)}
+.word-drop.no{border-color:var(--r);border-style:solid;background:var(--rl);color:var(--rd)}
+.word-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wchip{
+  background:var(--w);border:2.5px solid var(--ol);border-radius:var(--rs);
+  padding:12px 8px;cursor:pointer;text-align:center;transition:all .2s;
+  display:flex;flex-direction:column;align-items:center;gap:5px;user-select:none;
+  box-shadow:0 3px 0 var(--bg3)
+}
+.wchip:active{transform:scale(1.05);border-color:var(--o);box-shadow:0 1px 0 var(--ol)}
+.wchip .ce{font-size:34px}
+.wchip .cn{font-size:11px;font-weight:700;color:var(--tx2)}
+.wchip.used{opacity:.3;pointer-events:none}
+.wchip.cok{border-color:var(--g);background:var(--gl)}
+.wchip.cno{border-color:var(--r);background:var(--rl)}
+
+/* ── GAME 3: MATH ── */
+.math-task{
+  background:linear-gradient(135deg,var(--bl),#DFFFFF);
+  border-radius:var(--ra);border:2.5px solid var(--b);
+  padding:22px;text-align:center;box-shadow:0 4px 20px rgba(78,205,196,.2)
+}
+.math-vis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font-size:28px;margin:8px 0;line-height:1.4}
+.math-op{font-size:24px;font-weight:700;color:var(--bd);margin:0 8px}
+.math-q{font-size:24px;font-weight:700;color:var(--tx);margin-top:8px}
+.math-ans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mans{
+  background:var(--w);border:3px solid var(--bl);border-radius:var(--rs);
+  padding:16px;font-size:28px;font-weight:700;cursor:pointer;text-align:center;
+  transition:all .2s;color:var(--tx);box-shadow:0 4px 0 var(--bg3)
+}
+.mans:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bg3)}
+.mans.ok{border-color:var(--g);background:var(--gl);color:var(--gd);box-shadow:0 4px 0 var(--gd)}
+.mans.no{border-color:var(--r);background:var(--rl);color:var(--rd);box-shadow:0 4px 0 var(--rd)}
+.mans.dis{pointer-events:none}
+
+/* ── GAME 4: QUIZ ── */
+.quiz-scene{
+  background:linear-gradient(135deg,#FFF0D6,#FFDFA8);
+  border-radius:var(--ra);border:2.5px solid var(--ol);overflow:hidden
+}
+.quiz-img{padding:22px;text-align:center;font-size:64px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.quiz-txt{padding:14px 16px;font-size:15px;font-weight:600;color:var(--tx);line-height:1.55;border-top:1.5px solid var(--ol)}
+.quiz-opts{display:flex;flex-direction:column;gap:9px}
+.qopt{
+  background:var(--w);border:3px solid var(--bg3);border-radius:var(--rs);
+  padding:13px 14px;font-size:14px;font-weight:700;cursor:pointer;
+  transition:all .2s;color:var(--tx);display:flex;align-items:center;gap:11px;
+  box-shadow:0 3px 0 var(--bg3)
+}
+.qopt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bg3)}
+.qopt:hover{border-color:var(--ol);background:var(--bg)}
+.qopt .ql{
+  width:28px;height:28px;background:var(--bg2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--od);flex-shrink:0
+}
+.qopt.ok{border-color:var(--g);background:var(--gl);box-shadow:0 3px 0 var(--gd)}
+.qopt.ok .ql{background:var(--g);color:white}
+.qopt.no{border-color:var(--r);background:var(--rl);box-shadow:0 3px 0 var(--rd)}
+.qopt.no .ql{background:var(--r);color:white}
+.qopt.dis{pointer-events:none}
+.qdots{display:flex;justify-content:center;gap:7px;margin:2px 0}
+.qd{width:11px;height:11px;border-radius:50%;background:var(--ol);transition:all .3s}
+.qd.dn{background:var(--o)}
+.qd.cr{background:var(--od);width:20px;border-radius:50px}
+
+/* ── GAME 5: COLOR MATCH ── */
+.color-target{
+  border-radius:var(--ra);padding:30px;text-align:center;
+  font-size:32px;font-weight:700;color:white;margin-bottom:4px;
+  box-shadow:var(--sh)
+}
+.color-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.col-btn{
+  aspect-ratio:1;border-radius:var(--rs);cursor:pointer;border:4px solid white;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 4px 12px rgba(0,0,0,.15)
+}
+.col-btn:active{transform:scale(.92)}
+.col-btn.ok{border-color:var(--g);transform:scale(1.1);box-shadow:0 6px 20px rgba(6,214,160,.4)}
+.col-btn.no{border-color:var(--r);animation:wiggle .4s ease}
+
+/* ── GAME 6: SEQUENCE ── */
+.seq-display{
+  background:linear-gradient(135deg,var(--pl),#F0D6FF);
+  border-radius:var(--ra);border:2.5px solid var(--p);
+  padding:18px;display:flex;align-items:center;justify-content:center;
+  gap:6px;flex-wrap:wrap;min-height:80px
+}
+.seq-item{font-size:32px;transition:transform .2s}
+.seq-item.hl{transform:scale(1.5);filter:drop-shadow(0 0 8px gold)}
+.seq-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seq-btn{
+  background:var(--w);border:2.5px solid var(--pl);border-radius:var(--rs);
+  padding:12px 4px;font-size:26px;cursor:pointer;text-align:center;
+  transition:all .2s;box-shadow:0 3px 0 var(--pl)
+}
+.seq-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pl)}
+.seq-btn.ok{border-color:var(--g);background:var(--gl)}
+.seq-btn.no{border-color:var(--r);background:var(--rl)}
+.seq-btn.dis{pointer-events:none}
+
+/* ── GAME 7: CATCH ── */
+.catch-arena{
+  background:linear-gradient(180deg,#87CEEB 0%,#98FB98 80%,#8B6914 80%);
+  border-radius:var(--ra);border:3px solid var(--sky);
+  position:relative;overflow:hidden;height:260px;cursor:none;
+  box-shadow:var(--sh)
+}
+.catch-basket{
+  position:absolute;bottom:6px;width:70px;height:40px;
+  background:var(--o);border-radius:8px 8px 0 0;
+  border:3px solid var(--od);transition:left .05s;
+  display:flex;align-items:center;justify-content:center;font-size:18px
+}
+.catch-item{
+  position:absolute;font-size:28px;transition:none;
+  animation:fall linear forwards
+}
+@keyframes fall{from{top:-40px}to{top:100%}}
+.catch-score-big{
+  background:var(--yl);border:2.5px solid var(--y);border-radius:var(--rs);
+  padding:10px;text-align:center;font-size:24px;font-weight:700;color:#7A5C00
+}
+
+/* ── GAME 8: SPELL ── */
+.spell-word{
+  background:linear-gradient(135deg,var(--pl),#F5E6FF);
+  border-radius:var(--ra);border:2.5px solid var(--p);
+  padding:20px;text-align:center
+}
+.spell-hint{font-size:48px;margin-bottom:6px}
+.spell-blanks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.spell-blank{
+  width:40px;height:48px;border-bottom:3px solid var(--p);
+  display:flex;align-items:flex-end;justify-content:center;
+  font-size:24px;font-weight:700;color:var(--pd);padding-bottom:2px
+}
+.spell-blank.filled{color:var(--g)}
+.spell-letters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.spell-lbtn{
+  width:44px;height:44px;background:var(--w);border:2.5px solid var(--pl);
+  border-radius:10px;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;
+  cursor:pointer;transition:all .2s;color:var(--pd);box-shadow:0 3px 0 var(--pl)
+}
+.spell-lbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pl)}
+.spell-lbtn.used{opacity:.3;pointer-events:none}
+.spell-lbtn.ok-l{border-color:var(--g);color:var(--g)}
+.spell-del{background:var(--rl);border-color:var(--r);color:var(--rd)}
+
+/* ── GAME 9: SORT ── */
+.sort-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sort-zone{
+  background:var(--bg);border:3px dashed var(--ol);border-radius:var(--rs);
+  min-height:100px;padding:8px;display:flex;flex-direction:column;gap:6px;
+  transition:all .2s
+}
+.sort-zone.dov{border-color:var(--o);background:rgba(255,107,53,.06)}
+.sort-zone.zone-ok{border-color:var(--g);border-style:solid;background:var(--gl)}
+.sort-zone-title{font-size:12px;font-weight:800;text-align:center;padding:4px}
+.sort-items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sort-chip{
+  background:var(--w);border:2.5px solid var(--ol);border-radius:50px;
+  padding:7px 12px;font-size:18px;cursor:grab;transition:all .2s;user-select:none;
+  box-shadow:0 3px 0 var(--bg3)
+}
+.sort-chip:active{cursor:grabbing;transform:scale(1.1)}
+
+/* ── GAME 10: FIND ── */
+.find-scene{
+  background:linear-gradient(135deg,#E8F5FF,#D0EBFF);
+  border-radius:var(--ra);border:2.5px solid var(--sky);
+  padding:16px;position:relative;min-height:200px
+}
+.find-items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.find-item{
+  font-size:36px;cursor:pointer;transition:all .2s;
+  padding:8px;border-radius:12px;border:3px solid transparent
+}
+.find-item:active{transform:scale(.9)}
+.find-item.ok{border-color:var(--g);background:var(--gl);transform:scale(1.15)}
+.find-item.no{border-color:var(--r);background:var(--rl);animation:wiggle .3s ease}
+.find-target{
+  background:var(--yl);border:2.5px solid var(--y);border-radius:var(--rs);
+  padding:12px;text-align:center;font-size:15px;font-weight:700;color:var(--tx)
+}
+
+/* ╔══════════════════════════════════════╗
+   ║              WIN                     ║
+   ╚══════════════════════════════════════╝ */
+#v-win{
+  background:linear-gradient(135deg,#FFF0D6 0%,#FFDFA8 100%);
+  align-items:center;justify-content:center;padding:24px;gap:18px;text-align:center
+}
+.win-stars{font-size:52px;animation:starPulse .6s ease infinite alternate}
+.win-title{font-size:36px;font-weight:700;color:var(--od)}
+.win-coins{
+  background:var(--y);border:3px solid var(--o);border-radius:var(--ra);
+  padding:14px 32px;font-size:24px;font-weight:700;color:#5A3D00;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 6px 0 var(--yd),0 10px 30px rgba(255,217,61,.3)
+}
+.win-fact{
+  background:var(--w);border-radius:var(--ra);border:2.5px solid var(--ol);
+  padding:14px 18px;font-size:14px;font-weight:600;color:var(--tx);
+  line-height:1.55;max-width:340px;box-shadow:var(--sh)
+}
+.win-fact-lbl{font-size:11px;color:var(--o);font-weight:700;margin-bottom:5px}
+
+/* ╔══════════════════════════════════════╗
+   ║              SHOP                    ║
+   ╚══════════════════════════════════════╝ */
+#v-shop{background:var(--bg)}
+.shop-body{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.shop-bal{
+  background:linear-gradient(135deg,var(--y),#FFE566);
+  border:3px solid var(--o);border-radius:var(--ra);
+  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 0 var(--yd),0 10px 30px rgba(255,217,61,.25)
+}
+.shop-bal-v{font-size:34px;font-weight:700;color:#5A3D00}
+.shop-bal-l{font-size:12px;color:#7A5500;font-weight:700}
+.shop-rate{font-size:12px;color:var(--tx2);text-align:center;padding:8px;background:var(--w);border-radius:10px;border:1.5px solid var(--ol)}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shi{
+  background:var(--w);border-radius:var(--rs);border:2px solid var(--bg3);
+  padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-align:center;box-shadow:0 4px 0 var(--bg3)
+}
+.shi-icon{font-size:42px}
+.shi-name{font-size:12px;font-weight:700;color:var(--tx);line-height:1.3}
+.shi-price{background:var(--yl);border:2px solid var(--y);border-radius:50px;padding:3px 10px;font-size:12px;font-weight:800;color:#7A5C00}
+.shi-disc{font-size:14px;font-weight:800;color:var(--g)}
+.shi-btn{
+  width:100%;background:var(--o);color:white;border:none;border-radius:50px;
+  padding:8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;cursor:pointer;
+  box-shadow:0 3px 0 var(--od)
+}
+.shi-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--od)}
+.shi-btn:disabled{background:#CCC;cursor:default;box-shadow:none}
+
+/* ╔══════════════════════════════════════╗
+   ║              PARENT                  ║
+   ╚══════════════════════════════════════╝ */
+#v-parent{background:var(--bg)}
+.par-body{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.parsec{background:var(--w);border-radius:var(--rs);border:2px solid var(--bg3);padding:13px 15px;box-shadow:var(--sh2)}
+.parsec h3{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1.5px solid var(--bg2)}
+.srow:last-child{border-bottom:none}
+.srl{font-size:13px;color:var(--tx2);font-weight:600}
+.srv{font-size:14px;font-weight:800;color:var(--tx)}
+.tmrc{display:flex;align-items:center;gap:14px}
+.tmrb{
+  width:36px;height:36px;background:var(--o);color:white;border:none;
+  border-radius:50%;font-size:20px;cursor:pointer;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--od)
+}
+.tmrb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--od)}
+.tmrv{font-size:20px;font-weight:700;color:var(--tx);min-width:72px;text-align:center}
+
+/* PIN */
+.pdots{display:flex;gap:12px;justify-content:center}
+.pdot{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--o);background:var(--w);transition:background .2s}
+.pdot.f{background:var(--o)}
+.pkpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pk{
+  background:var(--bg2);border:2px solid var(--ol);border-radius:12px;
+  padding:14px;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;
+  cursor:pointer;color:var(--tx);transition:all .15s;box-shadow:0 3px 0 var(--bg3)
+}
+.pk:active{background:var(--o);color:white;border-color:var(--od);transform:translateY(2px);box-shadow:0 1px 0 var(--od)}
+.coupc{
+  font-family:monospace;font-size:26px;font-weight:900;letter-spacing:5px;
+  color:var(--od);background:var(--bg2);border-radius:12px;padding:12px;
+  border:2px dashed var(--ol)
+}
+
+/* CONFETTI */
+.confetti-piece{
+  position:fixed;width:10px;height:10px;z-index:9999;pointer-events:none;
+  animation:confettiFall ease-out forwards
+}
+</style>
+</head>
+<body>
+<div class="pbar-top" id="pbar"></div>
+<div class="toast" id="toast"></div>
+<div id="app">
+
+<!-- ══════════════ ONBOARDING ══════════════ -->
+<div id="v-onboard" class="view active">
+  <div style="text-align:center">
+    <!-- CUTE BOTA SVG -->
+    <div class="ab" style="width:150px;height:150px;margin:0 auto 6px">
+      <svg viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <!-- Shadow -->
+        <ellipse cx="75" cy="155" rx="38" ry="6" fill="rgba(0,0,0,.1)"/>
+        <!-- Body - fluffy round -->
+        <ellipse cx="75" cy="112" rx="40" ry="34" fill="#F7DFB5"/>
+        <ellipse cx="75" cy="108" rx="36" ry="28" fill="#FBE8C3"/>
+        <!-- Neck -->
+        <rect x="60" y="76" width="30" height="34" rx="15" fill="#F7DFB5"/>
+        <!-- Hump - cute bump -->
+        <ellipse cx="75" cy="72" rx="26" ry="20" fill="#EDCB90"/>
+        <ellipse cx="75" cy="68" rx="22" ry="15" fill="#F2D4A0"/>
+        <!-- Head - big round cute -->
+        <circle cx="75" cy="52" r="28" fill="#FBE8C3"/>
+        <circle cx="75" cy="48" r="24" fill="#FDE8C0"/>
+        <!-- Ears - rounded cute -->
+        <ellipse cx="51" cy="32" rx="9" ry="13" fill="#EDCB90" transform="rotate(-15 51 32)"/>
+        <ellipse cx="99" cy="32" rx="9" ry="13" fill="#EDCB90" transform="rotate(15 99 32)"/>
+        <ellipse cx="51" cy="32" rx="5" ry="8" fill="#FFB6C8" transform="rotate(-15 51 32)"/>
+        <ellipse cx="99" cy="32" rx="5" ry="8" fill="#FFB6C8" transform="rotate(15 99 32)"/>
+        <!-- Eyes - big sparkly -->
+        <circle cx="63" cy="49" r="9" fill="white"/>
+        <circle cx="87" cy="49" r="9" fill="white"/>
+        <circle cx="63" cy="49" r="6" fill="#3D2B1F"/>
+        <circle cx="87" cy="49" r="6" fill="#3D2B1F"/>
+        <!-- Shine -->
+        <circle cx="65.5" cy="46.5" r="2.5" fill="white"/>
+        <circle cx="89.5" cy="46.5" r="2.5" fill="white"/>
+        <circle cx="61" cy="51" r="1" fill="white"/>
+        <circle cx="85" cy="51" r="1" fill="white"/>
+        <!-- Lashes -->
+        <path d="M56 43 Q59 40 62 43" stroke="#3D2B1F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M88 43 Q91 40 94 43" stroke="#3D2B1F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Nose - cute button -->
+        <ellipse cx="75" cy="59" rx="7" ry="5" fill="#EDCB90"/>
+        <ellipse cx="75" cy="60" rx="5" ry="3.5" fill="#D4A86A"/>
+        <circle cx="72.5" cy="59" r="1.8" fill="#4A2C0A"/>
+        <circle cx="77.5" cy="59" r="1.8" fill="#4A2C0A"/>
+        <!-- Smile -->
+        <path d="M67 66 Q75 73 83 66" stroke="#C4874A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="54" cy="56" rx="8" ry="5" fill="#FFB6C8" opacity=".55"/>
+        <ellipse cx="96" cy="56" rx="8" ry="5" fill="#FFB6C8" opacity=".55"/>
+        <!-- Scarf - cute orange -->
+        <path d="M53 83 Q75 93 97 83 Q97 92 75 96 Q53 92 53 83Z" fill="#FF6B35"/>
+        <circle cx="75" cy="90" r="5.5" fill="#FFD93D"/>
+        <circle cx="75" cy="90" r="2.5" fill="#FF6B35"/>
+        <!-- Legs -->
+        <rect x="44" y="136" width="16" height="20" rx="8" fill="#F7DFB5"/>
+        <rect x="62" y="140" width="14" height="17" rx="7" fill="#EDCB90"/>
+        <rect x="74" y="140" width="14" height="17" rx="7" fill="#EDCB90"/>
+        <rect x="90" y="136" width="16" height="20" rx="8" fill="#F7DFB5"/>
+        <!-- Hooves -->
+        <ellipse cx="52" cy="156" rx="9" ry="4" fill="#C4974A"/>
+        <ellipse cx="69" cy="157" rx="8.5" ry="3.5" fill="#C4974A"/>
+        <ellipse cx="81" cy="157" rx="8.5" ry="3.5" fill="#C4974A"/>
+        <ellipse cx="98" cy="156" rx="9" ry="4" fill="#C4974A"/>
+        <!-- Tail -->
+        <path d="M112 105 Q122 98 118 112 Q114 118 112 115" fill="#EDCB90"/>
+        <ellipse cx="115" cy="116" rx="5" ry="4" fill="#C4974A" transform="rotate(-20 115 116)"/>
+        <!-- Stars deco -->
+        <text x="14" y="28" font-size="14" fill="#FFD93D" opacity=".9">✦</text>
+        <text x="126" y="22" font-size="11" fill="#FF6B35" opacity=".8">✦</text>
+        <text x="130" y="55" font-size="9" fill="#FFD93D" opacity=".6">✦</text>
+      </svg>
+    </div>
+    <div class="onb-bubble" id="onb-sp">
+      <span id="sp-txt">Сәлем! Мен — Бота! 🐪<br>Мен сенімен Қазақстанды аралаймын!</span>
+    </div>
+  </div>
+  <div class="onb-form">
+    <div><label class="flbl" id="lbl-n">👤 Атың кім?</label>
+      <input class="finp" type="text" id="pname" placeholder="Атыңды жаз..." maxlength="20"></div>
+    <div><label class="flbl" id="lbl-a">🎂 Жасың нешеде?</label>
+      <div class="agegrid">
+        <button class="abtn" onclick="sa(7,this)">7</button>
+        <button class="abtn" onclick="sa(8,this)">8</button>
+        <button class="abtn" onclick="sa(9,this)">9</button>
+        <button class="abtn" onclick="sa(10,this)">10</button>
+        <button class="abtn" onclick="sa(11,this)">11</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn" onclick="startApp()" id="btn-st" style="flex:1">🚀 Сапарды бастау!</button>
+      <button class="snd-btn" onclick="togSnd()">🔊</button>
+    </div>
+    <div style="text-align:center">
+      <button class="tb-lang" onclick="togLang()" style="font-size:14px;padding:7px 18px">🌐 RU / KZ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAP ══════════════ -->
+<div id="v-map" class="view">
+  <div class="topbar">
+    <div class="tb-title" id="map-t">🗺️ Сапар картасы</div>
+    <div style="display:flex;align-items:center;gap:7px">
+      <div class="tb-coins">🪙 <span id="c-map">0</span></div>
+      <button class="snd-btn" onclick="togSnd()" id="snd-map">🔊</button>
+      <button class="tb-lang" onclick="togLang()">RU/KZ</button>
+    </div>
+  </div>
+  <div class="streak-bar">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:4px" id="strk-l">Бүгін:</div>
+      <div class="sdays">
+        <div class="sd dn">Дс</div><div class="sd dn">Сс</div><div class="sd dn">Ср</div>
+        <div class="sd td">Бс</div><div class="sd">Жм</div><div class="sd">Сб</div><div class="sd">Жс</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:24px">🔥</div>
+      <div style="font-size:11px;font-weight:700;color:var(--o)">3 <span id="strk-dw">күн</span></div>
+    </div>
+  </div>
+  <div class="map-scroll">
+    <div class="map-kz">
+      <div class="map-grid">
+        <!-- ROW 1 -->
+        <div class="map-loc" onclick="og('memory')">
+          <div class="map-pin" id="pin-m1">🏔️<div id="chk-m1" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m1">Алматы</div>
+          <div class="mloc-sub" id="ms-m1">🃏 Жад ойыны</div>
+        </div>
+        <div class="map-loc" onclick="og('words')">
+          <div class="map-pin" id="pin-m2">🏙️<div id="chk-m2" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m2">Астана</div>
+          <div class="mloc-sub" id="ms-m2">🔤 Қазақ сөздер</div>
+        </div>
+        <div class="map-loc" onclick="og('math')">
+          <div class="map-pin" id="pin-m3">🕌<div id="chk-m3" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m3">Түркістан</div>
+          <div class="mloc-sub" id="ms-m3">🔢 Санаймыз</div>
+        </div>
+        <!-- ROW 2 -->
+        <div class="map-loc" onclick="og('quiz')">
+          <div class="map-pin" id="pin-m4">🏜️<div id="chk-m4" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m4">Шарын</div>
+          <div class="mloc-sub" id="ms-m4">📖 Мини-квест</div>
+        </div>
+        <div class="map-loc" onclick="og('color')">
+          <div class="map-pin" id="pin-m5">🌈<div id="chk-m5" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m5">Балқаш</div>
+          <div class="mloc-sub" id="ms-m5">🎨 Түс ойыны</div>
+        </div>
+        <div class="map-loc" onclick="og('sequence')">
+          <div class="map-pin" id="pin-m6">🗻<div id="chk-m6" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m6">Хан Тәңірі</div>
+          <div class="mloc-sub" id="ms-m6">🧩 Реттілік</div>
+        </div>
+        <!-- ROW 3 -->
+        <div class="map-loc" onclick="og('catch')">
+          <div class="map-pin" id="pin-m7">🌊<div id="chk-m7" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m7">Арал теңізі</div>
+          <div class="mloc-sub" id="ms-m7">🧺 Ұста!</div>
+        </div>
+        <div class="map-loc" onclick="og('spell')">
+          <div class="map-pin" id="pin-m8">🌿<div id="chk-m8" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m8">Алтай</div>
+          <div class="mloc-sub" id="ms-m8">🔡 Жаз!</div>
+        </div>
+        <div class="map-loc" onclick="og('sort')">
+          <div class="map-pin" id="pin-m9">🏕️<div id="chk-m9" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m9">Дала юртасы</div>
+          <div class="mloc-sub" id="ms-m9">📂 Сортта!</div>
+        </div>
+        <!-- ROW 4 -->
+        <div></div>
+        <div class="map-loc" onclick="og('find')">
+          <div class="map-pin" id="pin-m10">🦅<div id="chk-m10" class="hid" style="position:absolute;top:-5px;right:-5px;background:var(--g);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:2px solid white">✓</div></div>
+          <div class="mloc-name" id="mn-m10">Байқоңыр</div>
+          <div class="mloc-sub" id="ms-m10">🔍 Тап!</div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-lbl"><span id="prg-l">Прогресс</span><span id="prg-p">0%</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prg-f" style="width:0%"></div></div>
+    <div class="badges-row">
+      <div class="badge">🌟 <span id="b1t">Бастаушы</span></div>
+      <div class="badge lk" id="b2el">🔒 <span id="b2t">Зерттеуші</span></div>
+      <div class="badge lk" id="b3el">🔒 <span id="b3t">Чемпион</span></div>
+      <div class="badge lk" id="b4el">🔒 <span id="b4t">Ұлы Саяхатшы</span></div>
+    </div>
+  </div>
+  <div class="float-nav">
+    <button class="fbtn" style="background:var(--y)" onclick="gShop()">🛍️</button>
+    <button class="fbtn" style="background:var(--bl)" onclick="gPar()">👨‍👩‍👧</button>
+  </div>
+</div>
+
+<!-- ══════════════ GAME ══════════════ -->
+<div id="v-game" class="view">
+  <div class="game-hdr topbar">
+    <button class="tb-back" onclick="goMap()">← <span id="bk-t">Карта</span></button>
+    <div class="game-ta">
+      <div class="game-title" id="g-ttl">Ойын</div>
+      <div class="game-sub" id="g-sub"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div class="tb-coins">🪙 <span id="c-gm">0</span></div>
+      <button class="snd-btn" onclick="togSnd()" id="snd-gm">🔊</button>
+    </div>
+  </div>
+  <div class="gbody" id="gbody"></div>
+</div>
+
+<!-- ══════════════ WIN ══════════════ -->
+<div id="v-win" class="view">
+  <div class="win-stars">⭐⭐⭐</div>
+  <!-- Bota small celebration -->
+  <div style="width:100px;height:100px;margin:0 auto">
+    <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <ellipse cx="60" cy="96" rx="30" ry="24" fill="#FBE8C3"/>
+      <rect x="46" y="66" width="28" height="28" rx="14" fill="#FBE8C3"/>
+      <ellipse cx="60" cy="62" rx="22" ry="16" fill="#EDCB90"/>
+      <circle cx="60" cy="46" r="24" fill="#FDE8C0"/>
+      <circle cx="49" cy="43" r="8" fill="white"/>
+      <circle cx="71" cy="43" r="8" fill="white"/>
+      <circle cx="49" cy="43" r="5" fill="#3D2B1F"/>
+      <circle cx="71" cy="43" r="5" fill="#3D2B1F"/>
+      <circle cx="51" cy="41" r="2" fill="white"/>
+      <circle cx="73" cy="41" r="2" fill="white"/>
+      <path d="M52 54 Q60 61 68 54" stroke="#C4874A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="40" cy="50" rx="7" ry="4" fill="#FFB6C8" opacity=".6"/>
+      <ellipse cx="80" cy="50" rx="7" ry="4" fill="#FFB6C8" opacity=".6"/>
+      <path d="M38 68 Q60 76 82 68 Q82 78 60 81 Q38 78 38 68Z" fill="#FF6B35"/>
+      <circle cx="60" cy="75" r="5" fill="#FFD93D"/>
+      <text x="82" y="18" font-size="18">🎉</text>
+      <text x="10" y="20" font-size="16">🌟</text>
+      <text x="90" y="40" font-size="14">✨</text>
+    </svg>
+  </div>
+  <div class="win-title" id="w-ttl">Керемет!</div>
+  <div id="w-sub" style="font-size:15px;color:var(--tx2);font-weight:600"></div>
+  <div class="win-coins">🪙 +<span id="w-c">0</span> ботакоин</div>
+  <div class="win-fact"><div class="win-fact-lbl" id="w-fl">📚 Білесің бе?</div><div id="w-ft">...</div></div>
+  <button class="btn btn-g" onclick="goMap()" style="max-width:320px">🗺️ <span id="w-cont">Картаға оралу</span></button>
+  <button class="btn btn-out" onclick="gShop()" style="max-width:240px">🛍️ <span id="w-shop">Дүкен</span></button>
+</div>
+
+<!-- ══════════════ SHOP ══════════════ -->
+<div id="v-shop" class="view">
+  <div class="topbar">
+    <button class="tb-back" onclick="goMap()" style="width:auto">←</button>
+    <div class="tb-title" id="sh-t">🛍️ Бота-дүкен</div>
+    <div class="tb-coins">🪙 <span id="c-sh">0</span></div>
+  </div>
+  <div class="shop-body">
+    <div class="shop-bal">
+      <div><div class="shop-bal-l" id="sh-bl">Менің ботакоиндарым</div><div class="shop-bal-v">🪙 <span id="sh-bv">0</span></div></div>
+      <div style="text-align:right"><div style="font-size:14px;font-weight:700;color:#7A5500" id="sh-tg">≈ 0 тг</div><div style="font-size:10px;color:#9A7000" id="sh-rm">10 коин = 50 тг</div></div>
+    </div>
+    <div class="shop-rate" id="sh-rt">💡 10 ботакоин = 50 теңге жеңілдік Баян Сұлу кассасында</div>
+    <div class="shop-grid" id="sh-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ PARENT ══════════════ -->
+<div id="v-parent" class="view">
+  <div class="topbar">
+    <button class="tb-back" onclick="goMap()" style="width:auto">←</button>
+    <div class="tb-title" id="par-t">👨‍👩‍👧 Ата-ана режимі</div>
+    <div></div>
+  </div>
+  <div class="par-body">
+    <div class="parsec"><h3>📊 <span id="par-pt">Баланың прогресі</span></h3>
+      <div class="srow"><span class="srl" id="sr-n">Аты:</span><span class="srv" id="sv-n">—</span></div>
+      <div class="srow"><span class="srl" id="sr-a">Жасы:</span><span class="srv" id="sv-a">—</span></div>
+      <div class="srow"><span class="srl" id="sr-c">Ботакоиндар:</span><span class="srv" id="sv-c">0 🪙</span></div>
+      <div class="srow"><span class="srl" id="sr-g">Ойындар:</span><span class="srv" id="sv-g">0/10</span></div>
+      <div class="srow"><span class="srl" id="sr-tm">Бүгін ойнады:</span><span class="srv" id="sv-tm">0 мин</span></div>
+    </div>
+    <div class="parsec"><h3>⏱️ <span id="par-tt">Экран уақыты</span></h3>
+      <div class="tmrc">
+        <button class="tmrb" onclick="chgT(-10)">−</button>
+        <div class="tmrv" id="tmrv">30 мин</div>
+        <button class="tmrb" onclick="chgT(10)">+</button>
+      </div>
+      <div style="font-size:11px;color:var(--tx2);margin-top:8px" id="par-th">Баланың ойын уақытын өзіңіз басқарыңыз</div>
+    </div>
+    <div class="parsec"><h3>🏆 <span id="par-bt">Жетістіктер</span></h3><div id="par-bdg" style="display:flex;flex-wrap:wrap;gap:7px"></div></div>
+    <div class="parsec"><h3>📚 <span id="par-et">Не үйренді?</span></h3><div id="par-edu" style="display:flex;flex-direction:column;gap:7px"></div></div>
+  </div>
+</div>
+
+<!-- PIN MODAL -->
+<div class="modal-bg hid" id="pin-modal">
+  <div class="modal-card">
+    <div style="font-size:20px;font-weight:700" id="pin-t">PIN-кодты енгіз</div>
+    <div style="font-size:12px;color:var(--tx2)" id="pin-h">Ата-ана PIN: 1234</div>
+    <div class="pdots"><div class="pdot" id="p0"></div><div class="pdot" id="p1"></div><div class="pdot" id="p2"></div><div class="pdot" id="p3"></div></div>
+    <div id="pin-e" style="font-size:12px;color:var(--r);min-height:16px"></div>
+    <div class="pkpad">
+      <button class="pk" onclick="pi('1')">1</button><button class="pk" onclick="pi('2')">2</button><button class="pk" onclick="pi('3')">3</button>
+      <button class="pk" onclick="pi('4')">4</button><button class="pk" onclick="pi('5')">5</button><button class="pk" onclick="pi('6')">6</button>
+      <button class="pk" onclick="pi('7')">7</button><button class="pk" onclick="pi('8')">8</button><button class="pk" onclick="pi('9')">9</button>
+      <button class="pk" onclick="pi('x')" style="font-size:13px;color:var(--tx2)" id="pin-c">Бас тарту</button>
+      <button class="pk" onclick="pi('0')">0</button>
+      <button class="pk" onclick="pi('d')" style="color:var(--r)">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- COUPON MODAL -->
+<div class="modal-bg hid" id="coup-modal">
+  <div class="modal-card">
+    <div style="font-size:40px">🎁</div>
+    <div style="font-size:20px;font-weight:700;color:var(--od)" id="coup-t">Купон алдың!</div>
+    <div style="font-size:13px;color:var(--tx2)" id="coup-d">Баян Сұлу кассасында осы кодты айт:</div>
+    <div class="coupc" id="coup-code">BOTA-0000</div>
+    <div style="font-size:12px;color:var(--tx2)" id="coup-v">Жарамдылық: 30 күн</div>
+    <button class="btn" onclick="clCoup()">🎉 <span id="coup-b">Жабу</span></button>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+'use strict';
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const S = {
+  lang:'kk', name:'', age:null, coins:0, done:{},
+  tlimit:30, smins:0, ssec:0,
+  pin:'1234', pinIn:'', snd:true, curGame:null
+};
+
+// ══════════════════════════════════════
+// AUDIO ENGINE
+// ══════════════════════════════════════
+let _ac = null;
+function ac(){ if(!_ac) _ac = new(window.AudioContext||window.webkitAudioContext)(); return _ac; }
+function beep(f, d, tp='sine', v=0.14, dl=0){
+  if(!S.snd) return;
+  try{
+    const c=ac(), o=c.createOscillator(), g=c.createGain();
+    o.connect(g); g.connect(c.destination); o.type=tp; o.frequency.value=f;
+    const t=c.currentTime+dl;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02);
+    g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.start(t); o.stop(t+d+.02);
+  }catch(e){}
+}
+const sndOk   = ()=>{ beep(520,.08,'square',.11); beep(660,.12,'square',.1,.09); beep(880,.2,'square',.09,.22); };
+const sndNo   = ()=>{ beep(220,.15,'sawtooth',.14); beep(180,.2,'sawtooth',.11,.16); };
+const sndClick= ()=> beep(440,.05,'sine',.07);
+const sndFlip = ()=> beep(330,.07,'sine',.08);
+const sndCoin = ()=> [0,.05,.1,.15,.2,.25].forEach((d,i)=>beep(600+i*70,.07,'square',.09,d));
+const sndWin  = ()=> [[523,.1],[659,.1],[784,.1],[1047,.15],[1318,.35]].forEach(([f,d],i)=>beep(f,d,'square',.1,i*.12));
+const sndPop  = ()=> beep(700,.06,'square',.1);
+
+function togSnd(){
+  S.snd=!S.snd;
+  document.querySelectorAll('.snd-btn').forEach(b=>{ b.textContent=S.snd?'🔊':'🔇'; b.classList.toggle('mt',!S.snd); });
+  sndClick();
+}
+
+// ══════════════════════════════════════
+// TRANSLATIONS
+// ══════════════════════════════════════
+const TX = {
+  kk:{
+    sp:'Сәлем! Мен — Бота! 🐪<br>Мен сенімен Қазақстанды аралаймын!',
+    lbN:'👤 Атың кім?', lbA:'🎂 Жасың нешеде?', ph:'Атыңды жаз...',
+    bSt:'🚀 Сапарды бастау!', mapT:'🗺️ Сапар картасы',
+    prgL:'Прогресс', strkL:'Бүгін:', strkDW:'күн', bkT:'Карта',
+    shT:'🛍️ Бота-дүкен', shBL:'Менің ботакоиндарым', shRM:'10 коин = 50 тг',
+    shRT:'💡 10 ботакоин = 50 теңге жеңілдік Баян Сұлу кассасында',
+    parT:'👨‍👩‍👧 Ата-ана режимі', parPT:'Баланың прогресі',
+    pinT:'PIN-кодты енгіз', pinH:'Ата-ана PIN: 1234', pinC:'Бас тарту',
+    parTT:'Экран уақыты', parTH:'Баланың ойын уақытын өзіңіз басқарыңыз',
+    parBT:'Жетістіктер', parET:'Не үйренді?',
+    srN:'Аты:', srA:'Жасы:', srC:'Ботакоиндар:', srG:'Ойындар:', srTm:'Бүгін ойнады:',
+    mins:'мин', wT:'Керемет!', wFL:'📚 Білесің бе?',
+    wCont:'Картаға оралу', wShop:'Дүкен',
+    coupT:'Купон алдың!', coupD:'Баян Сұлу кассасында осы кодты айт:',
+    coupV:'Жарамдылық: 30 күн', coupB:'Жабу',
+    b1:'Бастаушы', b2:'Зерттеуші', b3:'Чемпион', b4:'Ұлы Саяхатшы',
+    correct:'✅ Дұрыс!', wrong:'❌ Қате!', tryAgain:'Тағы бір рет!',
+    selectFirst:'Алдымен таңда!', timesUp:'⏰ Уақыт аяқталды!',
+    instruction:'Нұсқаулық',
+  },
+  ru:{
+    sp:'Привет! Я — Бота! 🐪<br>Я путешествую с тобой по Казахстану!',
+    lbN:'👤 Как тебя зовут?', lbA:'🎂 Сколько тебе лет?', ph:'Напиши своё имя...',
+    bSt:'🚀 Начать путешествие!', mapT:'🗺️ Карта путешествия',
+    prgL:'Прогресс', strkL:'Сегодня:', strkDW:'дней', bkT:'Карта',
+    shT:'🛍️ Бота-магазин', shBL:'Мои ботакоины', shRM:'10 коин = 50 тг',
+    shRT:'💡 10 ботакоинов = 50 тенге скидка в кассе Баян Сулу',
+    parT:'👨‍👩‍👧 Режим родителя', parPT:'Прогресс ребёнка',
+    pinT:'Введите PIN-код', pinH:'PIN родителя: 1234', pinC:'Отмена',
+    parTT:'Экранное время', parTH:'Управляйте временем игры ребёнка',
+    parBT:'Достижения', parET:'Что узнал?',
+    srN:'Имя:', srA:'Возраст:', srC:'Ботакоины:', srG:'Игр:', srTm:'Сегодня играл:',
+    mins:'мин', wT:'Молодец!', wFL:'📚 Знаешь ли ты?',
+    wCont:'Вернуться на карту', wShop:'Магазин',
+    coupT:'Купон получен!', coupD:'Назови этот код на кассе Баян Сулу:',
+    coupV:'Действителен: 30 дней', coupB:'Закрыть',
+    b1:'Начинающий', b2:'Исследователь', b3:'Чемпион', b4:'Великий Путешественник',
+    correct:'✅ Правильно!', wrong:'❌ Неверно!', tryAgain:'Попробуй ещё!',
+    selectFirst:'Сначала выбери!', timesUp:'⏰ Время вышло!',
+    instruction:'Инструкция',
+  }
+};
+
+const GAMES = {
+  kk:{
+    memory:  {t:'🏔️ Алматы — Жад ойыны',      s:'Баян Сұлу тәттілерін жұптастыр!'},
+    words:   {t:'🏙️ Астана — Қазақ сөздері',   s:'Дұрыс суретті таңда немесе сүйрет!'},
+    math:    {t:'🕌 Түркістан — Санаймыз',      s:'Тәттілермен есепті шеш!'},
+    quiz:    {t:'🏜️ Шарын — Мини-квест',        s:'Ботаға жол тап!'},
+    color:   {t:'🌈 Балқаш — Түс ойыны',        s:'Дұрыс түсті тап!'},
+    sequence:{t:'🗻 Хан Тәңірі — Реттілік',     s:'Келесі затты тап!'},
+    catch:   {t:'🌊 Арал — Ұста!',              s:'Тәттілерді ұста, улыны болдырма!'},
+    spell:   {t:'🌿 Алтай — Жаз!',              s:'Суреттің атын жаз!'},
+    sort:    {t:'🏕️ Дала — Сортта!',            s:'Заттарды топтарға бөл!'},
+    find:    {t:'🦅 Байқоңыр — Тап!',           s:'Берілген затты тап!'},
+  },
+  ru:{
+    memory:  {t:'🏔️ Алматы — Игра памяти',      s:'Найди пары сладостей!'},
+    words:   {t:'🏙️ Астана — Казахские слова',  s:'Выбери правильную картинку!'},
+    math:    {t:'🕌 Туркестан — Считаем',        s:'Реши задачу со сладостями!'},
+    quiz:    {t:'🏜️ Чарын — Мини-квест',         s:'Помоги Боте найти путь!'},
+    color:   {t:'🌈 Балхаш — Цвета',             s:'Найди правильный цвет!'},
+    sequence:{t:'🗻 Хан-Тенгри — Последовательность', s:'Найди следующий предмет!'},
+    catch:   {t:'🌊 Арал — Поймай!',             s:'Лови сладости, избегай горькое!'},
+    spell:   {t:'🌿 Алтай — Пиши!',              s:'Напиши название картинки!'},
+    sort:    {t:'🏕️ Степь — Сортируй!',          s:'Раздели предметы по группам!'},
+    find:    {t:'🦅 Байконур — Найди!',           s:'Найди нужный предмет!'},
+  }
+};
+
+const FACTS = {
+  kk:['Қазақстан — дүниедегі жер бетіндегі ең үлкен ел, ауданы 2,7 млн км²!',
+    'Бәйтерек — Астанадағы символ, биіктігі 97 метр!',
+    'Шарын шатқалы «Ұлы Каньонның кішкентай туысы» деп аталады!',
+    'Қазақстанда 200-ден астам ұлт өкілдері тұрады!',
+    'Барыс — Қазақстанның ұлттық символы!',
+    'Хан Тәңірі тауының биіктігі 7010 метр!',
+    'Байқоңыр — ғарышқа жол ашатын ең белгілі космодром!',
+    'Қазақстан жерінің 44% — дала және жайлау!',
+    'Алматы — бұрынғы астана, «Алма ата» деген атпен белгілі!',
+    'Жорға — қазақ жылқысының ерекше жүрісі!'],
+  ru:['Казахстан — крупнейшая страна без выхода к морю, площадь 2,7 млн км²!',
+    'Байтерек — символ Астаны, высота 97 метров!',
+    'Чарынский каньон называют «младшим братом Гранд-Каньона»!',
+    'В Казахстане проживают представители более 200 народов!',
+    'Снежный барс — национальный символ Казахстана!',
+    'Хан-Тенгри — 7010 метров высоты!',
+    'Байконур — самый известный космодром в мире!',
+    '44% территории Казахстана — степи и пастбища!',
+    'Алматы — бывшая столица, известная как «Алма-Ата»!',
+    'Жорга — особый красивый аллюр казахской лошади!']
+};
+
+const SHOP = {
+  kk:[{i:'🍬',n:'«Бота» карамелі',p:50,d:'тегін!'},
+      {i:'🍫',n:'«Баян Сұлу» шоколады',p:100,d:'-50 тг'},
+      {i:'🧁',n:'«Бота» кексі',p:200,d:'-100 тг'},
+      {i:'🎁',n:'Баян Сұлу сыйлығы',p:300,d:'-150 тг'}],
+  ru:[{i:'🍬',n:'Карамель «Бота»',p:50,d:'бесплатно!'},
+      {i:'🍫',n:'Шоколад «Баян Сулу»',p:100,d:'-50 тг'},
+      {i:'🧁',n:'Кекс «Бота»',p:200,d:'-100 тг'},
+      {i:'🎁',n:'Подарок Баян Сулу',p:300,d:'-150 тг'}]
+};
+
+const EDU = {
+  kk:[{g:'memory',t:'Баян Сұлу өнімдерін таныды'},
+      {g:'words',t:'Қазақша: АЮ, АТ, БОТА, БАРЫС, АЛМА'},
+      {g:'math',t:'1–10 шегінде қосу/азайту'},
+      {g:'quiz',t:'Қазақстан туралы 3 факт үйренді'},
+      {g:'color',t:'6 негізгі түстің қазақша атын үйренді'},
+      {g:'sequence',t:'Логикалық реттілікті тапты'},
+      {g:'catch',t:'Реакция жылдамдығын жаттықтырды'},
+      {g:'spell',t:'Казахстан жануарларын жазды'},
+      {g:'sort',t:'Заттарды санаттарға бөлуді үйренді'},
+      {g:'find',t:'Зейінін жаттықтырды — затты тапты'}],
+  ru:[{g:'memory',t:'Познакомился с продуктами Баян Сулу'},
+      {g:'words',t:'Казахские слова: АЮ, АТ, БОТА, БАРЫС, АЛМА'},
+      {g:'math',t:'Сложение и вычитание 1–10'},
+      {g:'quiz',t:'Узнал 3 факта о Казахстане'},
+      {g:'color',t:'Выучил 6 цветов на казахском'},
+      {g:'sequence',t:'Нашёл логическую последовательность'},
+      {g:'catch',t:'Тренировал скорость реакции'},
+      {g:'spell',t:'Написал названия животных Казахстана'},
+      {g:'sort',t:'Научился сортировать по категориям'},
+      {g:'find',t:'Тренировал внимание — нашёл предмет'}]
+};
+
+// ══════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════
+function T(k){ return TX[S.lang][k] || k; }
+function $(id){ return document.getElementById(id); }
+function set(id,v){ const e=$(id); if(e) e.innerHTML=v; }
+function shuffle(a){ const r=[...a]; for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]; } return r; }
+
+// TOAST
+let _tt;
+function toast(msg, tp=''){
+  const el=$('toast'); el.textContent=msg; el.className='toast show '+(tp==='er'?'er':tp==='info'?'info':'');
+  clearTimeout(_tt); _tt=setTimeout(()=>el.classList.remove('show'),2300);
+}
+
+// VIEWS
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); document.body.scrollTop=0; document.documentElement.scrollTop=0; }
+function goMap(){ updC(); updProg(); show('v-map'); }
+
+// LANG
+function togLang(){ S.lang = S.lang==='kk'?'ru':'kk'; applyL(); sndClick(); }
+function applyL(){
+  set('sp-txt', T('sp'));
+  set('lbl-n', T('lbN')); set('lbl-a', T('lbA'));
+  const ph=$('pname'); if(ph) ph.placeholder=T('ph');
+  set('btn-st', T('bSt')); set('map-t', T('mapT'));
+  set('prg-l', T('prgL')); set('strk-l', T('strkL')); set('strk-dw', T('strkDW'));
+  set('bk-t', T('bkT')); set('sh-t', T('shT')); set('sh-bl', T('shBL'));
+  set('sh-rm', T('shRM')); set('sh-rt', T('shRT'));
+  set('par-t', T('parT')); set('par-pt', T('parPT'));
+  set('pin-t', T('pinT')); set('pin-h', T('pinH')); set('pin-c', T('pinC'));
+  set('par-tt', T('parTT')); set('par-th', T('parTH'));
+  set('par-bt', T('parBT')); set('par-et', T('parET'));
+  set('sr-n', T('srN')); set('sr-a', T('srA')); set('sr-c', T('srC'));
+  set('sr-g', T('srG')); set('sr-tm', T('srTm'));
+  set('w-ttl', T('wT')); set('w-fl', T('wFL'));
+  set('w-cont', T('wCont')); set('w-shop', T('wShop'));
+  set('coup-t', T('coupT')); set('coup-d', T('coupD'));
+  set('coup-v', T('coupV')); set('coup-b', T('coupB'));
+  set('b1t', T('b1')); set('b2t', T('b2')); set('b3t', T('b3')); set('b4t', T('b4'));
+  // Map labels
+  const gmap = {m1:'memory',m2:'words',m3:'math',m4:'quiz',m5:'color',m6:'sequence',m7:'catch',m8:'spell',m9:'sort',m10:'find'};
+  const locs = {
+    kk:{m1:'Алматы',m2:'Астана',m3:'Түркістан',m4:'Шарын',m5:'Балқаш',m6:'Хан Тәңірі',m7:'Арал теңізі',m8:'Алтай',m9:'Дала юртасы',m10:'Байқоңыр'},
+    ru:{m1:'Алматы',m2:'Астана',m3:'Туркестан',m4:'Чарын',m5:'Балхаш',m6:'Хан-Тенгри',m7:'Аральское море',m8:'Алтай',m9:'Степная юрта',m10:'Байконур'}
+  };
+  const subs = {
+    kk:{m1:'🃏 Жад ойыны',m2:'🔤 Қазақ сөздер',m3:'🔢 Санаймыз',m4:'📖 Мини-квест',m5:'🎨 Түс ойыны',m6:'🧩 Реттілік',m7:'🧺 Ұста!',m8:'🔡 Жаз!',m9:'📂 Сортта!',m10:'🔍 Тап!'},
+    ru:{m1:'🃏 Игра памяти',m2:'🔤 Каз. слова',m3:'🔢 Считаем',m4:'📖 Мини-квест',m5:'🎨 Цвета',m6:'🧩 Последоват.',m7:'🧺 Поймай!',m8:'🔡 Пиши!',m9:'📂 Сортируй!',m10:'🔍 Найди!'}
+  };
+  Object.keys(gmap).forEach(k=>{ set('mn-'+k, locs[S.lang][k]); set('ms-'+k, subs[S.lang][k]); });
+  updTmrD(); renderShop(); renderPar();
+}
+
+// ONBOARD
+function sa(a,el){ S.age=a; sndClick(); document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('sel')); if(el) el.classList.add('sel'); }
+function startApp(){
+  const nm=$('pname').value.trim();
+  if(!nm){ toast(S.lang==='kk'?'Атыңды жаз! 😊':'Напиши своё имя! 😊','er'); return; }
+  if(!S.age){ toast(S.lang==='kk'?'Жасыңды тандап! 🎂':'Выбери возраст! 🎂','er'); return; }
+  S.name=nm; addC(10,false); sndCoin(); toast('🎉 +10 ботакоин!');
+  setTimeout(()=>goMap(), 700);
+}
+
+// COINS
+function addC(n, snd=true){ S.coins+=n; updC(); if(snd&&n>0){ sndCoin(); toast(`🪙 +${n} ботакоин!`); } }
+function updC(){
+  ['c-map','c-gm','c-sh','sh-bv'].forEach(id=>{ const e=$(id); if(e) e.textContent=S.coins; });
+  const t=$('sh-tg'); if(t) t.textContent=`≈ ${S.coins*5} тг`;
+}
+
+// PROGRESS
+function updProg(){
+  const d=Object.keys(S.done).length, pct=Math.round(d/10*100);
+  const f=$('prg-f'); if(f) f.style.width=pct+'%';
+  const p=$('prg-p'); if(p) p.textContent=pct+'%';
+  if(d>=1){ const b=$('b2el'); if(b) b.classList.remove('lk'); }
+  if(d>=4){ const b=$('b3el'); if(b) b.classList.remove('lk'); }
+  if(d>=8){ const b=$('b4el'); if(b) b.classList.remove('lk'); }
+  const gmap = {memory:'m1',words:'m2',math:'m3',quiz:'m4',color:'m5',sequence:'m6',catch:'m7',spell:'m8',sort:'m9',find:'m10'};
+  Object.keys(gmap).forEach(g=>{
+    if(S.done[g]){
+      const k=gmap[g];
+      const c=$('chk-'+k); if(c) c.classList.remove('hid');
+      const p=$('pin-'+k); if(p) p.classList.add('done');
+    }
+  });
+}
+
+// ══════════════════════════════════════
+// OPEN GAME
+// ══════════════════════════════════════
+function og(id){
+  sndClick(); S.curGame=id;
+  const gi = GAMES[S.lang][id];
+  set('g-ttl', gi.t); set('g-sub', gi.s);
+  show('v-game');
+  const body=$('gbody'); body.innerHTML='';
+  const builders={memory:bMemory,words:bWords,math:bMath,quiz:bQuiz,color:bColor,sequence:bSeq,catch:bCatch,spell:bSpell,sort:bSort,find:bFind};
+  if(builders[id]) builders[id](body);
+}
+
+// ══════════════════════════════════════
+// GAME 1: MEMORY (16 cards, 8 pairs)
+// ══════════════════════════════════════
+const CANDIES=['🍬','🍫','🧁','🍭','🍩','🍰','🍪','🧇'];
+let MEM={};
+function bMemory(c){
+  const L=S.lang; MEM={fl:[],mt:0,mv:0,lk:false};
+  const items=shuffle([...CANDIES,...CANDIES]);
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv" id="m-mv">0</div><div class="sl">${L==='kk'?'Қадам':'Ход'}</div></div>
+      <div class="si"><div class="sv" id="m-mt">0/8</div><div class="sl">${L==='kk'?'Тапты':'Найдено'}</div></div>
+      <div class="si"><div class="sv">🪙30</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="mem-grid">
+      ${items.map((e,i)=>`<div class="mc" data-e="${e}" onclick="mFlip(this)"><div class="mc-f"></div><div class="mc-b">${e}</div></div>`).join('')}
+    </div>
+    <div class="card" style="padding:10px;font-size:12px;color:var(--tx2);text-align:center">
+      💡 ${L==='kk'?'Екі бірдей карточканы ашып, жұптастыр!':'Открой две одинаковые карточки — найди пары!'}
+    </div>`;
+}
+function mFlip(card){
+  if(MEM.lk||card.classList.contains('flp')||card.classList.contains('mtch'))return;
+  sndFlip(); card.classList.add('flp'); MEM.fl.push(card);
+  if(MEM.fl.length===2){
+    MEM.mv++; set('m-mv',MEM.mv); MEM.lk=true;
+    const[a,b]=MEM.fl;
+    if(a.dataset.e===b.dataset.e){
+      a.classList.add('mtch'); b.classList.add('mtch');
+      MEM.mt++; set('m-mt',`${MEM.mt}/8`);
+      MEM.fl=[]; MEM.lk=false; sndOk();
+      if(MEM.mt===8) gWin('memory',30);
+    } else {
+      sndNo();
+      setTimeout(()=>{ a.classList.remove('flp'); b.classList.remove('flp'); MEM.fl=[]; MEM.lk=false; },900);
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// GAME 2: WORDS — tap & drag
+// ══════════════════════════════════════
+const WD={
+  kk:[{w:'АЮ',c:'жануар',a:'🐻',ch:[{e:'🐻',n:'Аю'},{e:'🐺',n:'Қасқыр'},{e:'🦊',n:'Түлкі'},{e:'🐟',n:'Балық'}]},
+      {w:'АТ',c:'жануар',a:'🐴',ch:[{e:'🐴',n:'Ат'},{e:'🐮',n:'Сиыр'},{e:'🐐',n:'Ешкі'},{e:'🐑',n:'Қой'}]},
+      {w:'БОТА',c:'жануар',a:'🐪',ch:[{e:'🐪',n:'Бота'},{e:'🐘',n:'Піл'},{e:'🦒',n:'Жираф'},{e:'🦓',n:'Зебра'}]},
+      {w:'БАРЫС',c:'жануар',a:'🐆',ch:[{e:'🦁',n:'Арыстан'},{e:'🐯',n:'Жолбарыс'},{e:'🐆',n:'Барыс'},{e:'🐻',n:'Аю'}]},
+      {w:'АЛМА',c:'жеміс',a:'🍎',ch:[{e:'🍊',n:'Апельсин'},{e:'🍋',n:'Лимон'},{e:'🍎',n:'Алма'},{e:'🍇',n:'Жүзім'}]}],
+  ru:[{w:'АЮ',c:'животное',a:'🐻',ch:[{e:'🐻',n:'Медведь'},{e:'🐺',n:'Волк'},{e:'🦊',n:'Лиса'},{e:'🐟',n:'Рыба'}]},
+      {w:'АТ',c:'животное',a:'🐴',ch:[{e:'🐴',n:'Лошадь'},{e:'🐮',n:'Корова'},{e:'🐐',n:'Коза'},{e:'🐑',n:'Овца'}]},
+      {w:'БОТА',c:'животное',a:'🐪',ch:[{e:'🐪',n:'Верблюжонок'},{e:'🐘',n:'Слон'},{e:'🦒',n:'Жираф'},{e:'🦓',n:'Зебра'}]},
+      {w:'БАРЫС',c:'животное',a:'🐆',ch:[{e:'🦁',n:'Лев'},{e:'🐯',n:'Тигр'},{e:'🐆',n:'Барс'},{e:'🐻',n:'Медведь'}]},
+      {w:'АЛМА',c:'фрукт',a:'🍎',ch:[{e:'🍊',n:'Апельсин'},{e:'🍋',n:'Лимон'},{e:'🍎',n:'Яблоко'},{e:'🍇',n:'Виноград'}]}]
+};
+let WS={};
+function bWords(c){ WS={i:0,sc:0,data:WD[S.lang]}; rWord(c); }
+function rWord(c){
+  const q=WS.data[WS.i], L=S.lang, tot=WS.data.length;
+  const sh=shuffle([...q.ch]);
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${WS.i+1}/${tot}</div><div class="sl">${L==='kk'?'Сұрақ':'Вопрос'}</div></div>
+      <div class="si"><div class="sv">${WS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙25</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="word-hero">
+      <div class="word-kaz">${q.w}</div>
+      <div class="word-cat">(${q.c})</div>
+      <div style="margin-top:12px">
+        <div class="word-drop" id="wdrop" ondragover="event.preventDefault();$('wdrop').classList.add('dov')" ondragleave="$('wdrop').classList.remove('dov')" ondrop="wDrop(event,'${q.a}')">
+          <span id="wdrop-em">❓</span>&nbsp;${L==='kk'?'Осында сүйреп тастаңыз немесе батырманы бас':'Перетащи сюда или нажми на картинку'}
+        </div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--tx2);text-align:center;font-weight:600">
+      👇 ${L==='kk'?'Дұрыс суретті таңда':'Выбери правильную картинку'}
+    </div>
+    <div class="word-opts">
+      ${sh.map(ch=>`<div class="wchip" draggable="true" id="wch-${ch.e}" ondragstart="event.dataTransfer.setData('e','${ch.e}');sndClick()" onclick="wTap('${ch.e}','${q.a}')"><div class="ce">${ch.e}</div><div class="cn">${ch.n}</div></div>`).join('')}
+    </div>`;
+}
+function wDrop(e,a){ e.preventDefault(); $('wdrop').classList.remove('dov'); wProc(e.dataTransfer.getData('e'),a); }
+function wTap(em,a){ sndClick(); wProc(em,a); }
+function wProc(em,a){
+  const drop=$('wdrop'), slot=$('wdrop-em'); if(!drop||!slot) return;
+  slot.textContent=em; drop.style.fontSize='36px';
+  document.querySelectorAll('.wchip').forEach(c=>c.classList.add('used'));
+  const chip=$('wch-'+em);
+  if(em===a){ drop.classList.add('ok'); if(chip)chip.classList.add('cok'); WS.sc++; sndOk(); toast(T('correct')); }
+  else{ drop.classList.add('no'); if(chip)chip.classList.add('cno'); const rc=$('wch-'+a); if(rc){rc.classList.remove('used');rc.classList.add('cok');} sndNo(); toast(T('wrong'),'er'); }
+  setTimeout(()=>{ WS.i++; if(WS.i>=WS.data.length) gWin('words',25); else rWord($('gbody')); },1100);
+}
+
+// ══════════════════════════════════════
+// GAME 3: MATH
+// ══════════════════════════════════════
+const MQ=[
+  {v1:'🍬🍬🍬',op:'+',v2:'🍬🍬',a:5,ch:[3,5,7,4]},
+  {v1:'🍫🍫🍫🍫',op:'+',v2:'🍫🍫🍫',a:7,ch:[6,7,8,5]},
+  {v1:'🍭🍭🍭🍭🍭🍭',op:'−',v2:'🍭🍭',a:4,ch:[4,2,6,3]},
+  {v1:'🧁🧁🧁',op:'×',v2:'2',a:6,ch:[5,6,7,9]},
+  {v1:'🍩🍩🍩🍩',op:'+',v2:'🍩',a:5,ch:[4,5,6,7]},
+  {v1:'🍪🍪🍪🍪🍪🍪🍪🍪',op:'÷',v2:'2',a:4,ch:[3,4,5,6]},
+  {v1:'🍰🍰',op:'+',v2:'🍰🍰🍰🍰',a:6,ch:[5,6,7,8]},
+];
+let MS={};
+function bMath(c){ MS={i:0,sc:0}; rMath(c); }
+function rMath(c){
+  const q=MQ[MS.i % MQ.length], L=S.lang;
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${MS.i+1}/5</div><div class="sl">${L==='kk'?'Есеп':'Задача'}</div></div>
+      <div class="si"><div class="sv">${MS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙20</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="math-task">
+      <div class="math-vis">${q.v1}<span class="math-op">${q.op}</span>${q.v2}</div>
+      <div class="math-q">${L==='kk'?'= Неше?':'= Сколько?'}</div>
+    </div>
+    <div class="math-ans-grid">
+      ${shuffle([...q.ch]).map(n=>`<button class="mans" onclick="mAns(this,${n},${q.a})">${n}</button>`).join('')}
+    </div>`;
+}
+function mAns(el,ch,a){
+  document.querySelectorAll('.mans').forEach(b=>b.classList.add('dis'));
+  if(ch===a){ el.classList.add('ok'); MS.sc++; sndOk(); toast(T('correct')); }
+  else{ el.classList.add('no'); sndNo(); document.querySelectorAll('.mans').forEach(b=>{ if(+b.textContent===a) b.classList.add('ok'); }); toast(T('wrong'),'er'); }
+  setTimeout(()=>{ MS.i++; if(MS.i>=5) gWin('math',20); else rMath($('gbody')); },900);
+}
+
+// ══════════════════════════════════════
+// GAME 4: QUIZ
+// ══════════════════════════════════════
+const QD={
+  kk:[{s:'🐪',t:'Бота шөлде жолын жоғалтты! Астана Қазақстанның қай бөлігінде орналасқан?',o:['Оңтүстікте 🌵','Солтүстікте 🏔️','Шығыста ☀️','Батыста 🌅'],c:1,ex:'Дұрыс! Астана солтүстікте!'},
+    {s:'🏔️',t:'Қазақстанның ең биік тауы қалай аталады?',o:['Хан Тәңірі 🏔️','Эверест ⛰️','Фудзияма 🗻','Монблан 🏔️'],c:0,ex:'Дұрыс! Хан Тәңірі — 7010 метр!'},
+    {s:'🌿',t:'Жорға деген не?',o:['Өсімдік 🌱','Жылқының жүрісі 🐎','Тамақ 🍲','Ән 🎵'],c:1,ex:'Дұрыс! Жорға — жылқының ерекше жүрісі!'},
+    {s:'🦅',t:'Байқоңыр не үшін белгілі?',o:['Алтын 💛','Космодром 🚀','Мұнай 🛢️','Теңіз 🌊'],c:1,ex:'Дұрыс! Байқоңыр — ең белгілі космодром!'}],
+  ru:[{s:'🐪',t:'Бота заблудился! В какой части Казахстана находится Астана?',o:['На юге 🌵','На севере 🏔️','На востоке ☀️','На западе 🌅'],c:1,ex:'Верно! Астана на севере!'},
+    {s:'🏔️',t:'Как называется высочайшая гора Казахстана?',o:['Хан-Тенгри 🏔️','Эверест ⛰️','Фудзияма 🗻','Монблан 🏔️'],c:0,ex:'Верно! Хан-Тенгри — 7010 метров!'},
+    {s:'🌿',t:'Что такое жорга?',o:['Растение 🌱','Аллюр лошади 🐎','Блюдо 🍲','Песня 🎵'],c:1,ex:'Верно! Жорга — особый аллюр лошади!'},
+    {s:'🦅',t:'Чем знаменит Байконур?',o:['Золото 💛','Космодром 🚀','Нефть 🛢️','Море 🌊'],c:1,ex:'Верно! Байконур — знаменитый космодром!'}]
+};
+let QS={};
+function bQuiz(c){ QS={i:0,sc:0,data:QD[S.lang]}; rQuiz(c); }
+function rQuiz(c){
+  const q=QS.data[QS.i], L=S.lang, tot=QS.data.length, lts=['А','Б','В','Г'];
+  const dots=QS.data.map((_,i)=>`<div class="qd ${i<QS.i?'dn':i===QS.i?'cr':''}"></div>`).join('');
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${QS.i+1}/${tot}</div><div class="sl">${L==='kk'?'Сұрақ':'Вопрос'}</div></div>
+      <div class="si"><div class="sv">${QS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙40</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="qdots">${dots}</div>
+    <div class="quiz-scene"><div class="quiz-img">${q.s}</div><div class="quiz-txt">${q.t}</div></div>
+    <div class="quiz-opts">
+      ${q.o.map((o,i)=>`<div class="qopt" onclick="qAns(this,${i},${q.c},\`${q.ex.replace(/`/g,"'")}\`)"><div class="ql">${lts[i]}</div><span>${o}</span></div>`).join('')}
+    </div>`;
+}
+function qAns(el,ch,c,ex){
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.add('dis'));
+  if(ch===c){ el.classList.add('ok'); QS.sc++; sndOk(); toast('✅ '+ex,'info'); }
+  else{ el.classList.add('no'); document.querySelectorAll('.qopt')[c].classList.add('ok'); sndNo(); toast(T('wrong'),'er'); }
+  setTimeout(()=>{ QS.i++; if(QS.i>=QS.data.length) gWin('quiz',40); else rQuiz($('gbody')); },1800);
+}
+
+// ══════════════════════════════════════
+// GAME 5: COLOR MATCH
+// ══════════════════════════════════════
+const COLORS={
+  kk:[{name:'ҚЫЗЫЛ',hex:'#F44336',emoji:'🔴'},{name:'КӨК',hex:'#2196F3',emoji:'🔵'},
+      {name:'ЖАСЫЛ',hex:'#4CAF50',emoji:'🟢'},{name:'САРЫ',hex:'#FFEB3B',emoji:'🟡'},
+      {name:'КҮЛ',hex:'#9E9E9E',emoji:'⚫'},{name:'ҚЫЗҒЫЛТ',hex:'#E91E63',emoji:'🔴'}],
+  ru:[{name:'КРАСНЫЙ',hex:'#F44336',emoji:'🔴'},{name:'СИНИЙ',hex:'#2196F3',emoji:'🔵'},
+      {name:'ЗЕЛЁНЫЙ',hex:'#4CAF50',emoji:'🟢'},{name:'ЖЁЛТЫЙ',hex:'#FFEB3B',emoji:'🟡'},
+      {name:'СЕРЫЙ',hex:'#9E9E9E',emoji:'⚫'},{name:'РОЗОВЫЙ',hex:'#E91E63',emoji:'🔴'}]
+};
+let CS={};
+function bColor(c){
+  CS={i:0,sc:0,colors:COLORS[S.lang]}; rColor(c);
+}
+function rColor(c){
+  const L=S.lang, tot=5;
+  const target=CS.colors[CS.i % CS.colors.length];
+  const opts=shuffle([...CS.colors]).slice(0,6);
+  if(!opts.find(o=>o.name===target.name)) opts[0]=target;
+  const sh=shuffle(opts);
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${CS.i+1}/${tot}</div><div class="sl">${L==='kk'?'Сұрақ':'Вопрос'}</div></div>
+      <div class="si"><div class="sv">${CS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙35</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="color-target" style="background:${target.hex}">
+      ${L==='kk'?'Мына түсті тап:':'Найди этот цвет:'}<br>
+      <span style="font-size:40px;font-weight:700">${target.name}</span>
+    </div>
+    <div class="color-opts">
+      ${sh.map(col=>`<div class="col-btn" style="background:${col.hex}" onclick="colAns(this,'${col.name}','${target.name}')"></div>`).join('')}
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--tx2);font-weight:600">
+      💡 ${L==='kk'?'Жоғарыдағы түспен сәйкес ренгті таңда':'Выбери цвет, совпадающий с названием выше'}
+    </div>`;
+}
+function colAns(el,chosen,target){
+  document.querySelectorAll('.col-btn').forEach(b=>b.style.pointerEvents='none');
+  if(chosen===target){ el.classList.add('ok'); CS.sc++; sndOk(); toast(T('correct')); }
+  else{ el.classList.add('no'); sndNo(); toast(T('wrong'),'er'); }
+  setTimeout(()=>{ CS.i++; if(CS.i>=5) gWin('color',35); else rColor($('gbody')); },1000);
+}
+
+// ══════════════════════════════════════
+// GAME 6: SEQUENCE
+// ══════════════════════════════════════
+const SEQS={
+  kk:[{seq:['🌱','🌿','🌳'],next:'🌳',pool:['🍎','🌳','🌊','🌋'],hint:'Өсімдік өсуі'},
+      {seq:['🐣','🐥','🐦'],next:'🐦',pool:['🐔','🐦','🥚','🦅'],hint:'Қаздың өсуі'},
+      {seq:['1️⃣','2️⃣','3️⃣'],next:'4️⃣',pool:['4️⃣','5️⃣','6️⃣','7️⃣'],hint:'Сандар'},
+      {seq:['🌞','🌛','🌞','🌛'],next:'🌞',pool:['🌟','🌞','🌈','⭐'],hint:'Ауысу'},
+      {seq:['🔴','🔵','🔴','🔵'],next:'🔴',pool:['🟢','🔴','🟡','⚫'],hint:'Кезектесу'}],
+  ru:[{seq:['🌱','🌿','🌳'],next:'🌳',pool:['🍎','🌳','🌊','🌋'],hint:'Рост растения'},
+      {seq:['🐣','🐥','🐦'],next:'🐦',pool:['🐔','🐦','🥚','🦅'],hint:'Рост птицы'},
+      {seq:['1️⃣','2️⃣','3️⃣'],next:'4️⃣',pool:['4️⃣','5️⃣','6️⃣','7️⃣'],hint:'Числа'},
+      {seq:['🌞','🌛','🌞','🌛'],next:'🌞',pool:['🌟','🌞','🌈','⭐'],hint:'Чередование'},
+      {seq:['🔴','🔵','🔴','🔵'],next:'🔴',pool:['🟢','🔴','🟡','⚫'],hint:'Чередование'}]
+};
+let SS={};
+function bSeq(c){ SS={i:0,sc:0,data:SEQS[S.lang]}; rSeq(c); }
+function rSeq(c){
+  const q=SS.data[SS.i], L=S.lang;
+  const pool=shuffle([q.next,...q.pool.filter(p=>p!==q.next)].slice(0,4));
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${SS.i+1}/${SS.data.length}</div><div class="sl">${L==='kk'?'Сұрақ':'Вопрос'}</div></div>
+      <div class="si"><div class="sv">${SS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙35</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="card" style="padding:12px;text-align:center;font-size:12px;color:var(--tx2);font-weight:600">
+      💡 ${L==='kk'?'Реттілікте келесі зат қандай?':'Что идёт следующим в последовательности?'}
+    </div>
+    <div class="seq-display">
+      ${q.seq.map(s=>`<span class="seq-item">${s}</span>`).join('')}
+      <span style="font-size:32px;color:var(--p);font-weight:700">→ ❓</span>
+    </div>
+    <div style="font-size:12px;color:var(--tx2);text-align:center;font-weight:600">🔍 ${q.hint}</div>
+    <div class="seq-opts">
+      ${pool.map(opt=>`<button class="seq-btn" onclick="seqAns(this,'${opt}','${q.next}')">${opt}</button>`).join('')}
+    </div>`;
+}
+function seqAns(el,ch,a){
+  document.querySelectorAll('.seq-btn').forEach(b=>b.classList.add('dis'));
+  if(ch===a){ el.classList.add('ok'); SS.sc++; sndOk(); toast(T('correct')); }
+  else{ el.classList.add('no'); sndNo(); toast(T('wrong'),'er'); }
+  setTimeout(()=>{ SS.i++; if(SS.i>=SS.data.length) gWin('sequence',35); else rSeq($('gbody')); },1000);
+}
+
+// ══════════════════════════════════════
+// GAME 7: CATCH GAME
+// ══════════════════════════════════════
+let CATCH={};
+function bCatch(c){
+  const L=S.lang;
+  CATCH={score:0,misses:0,active:true,items:[],bx:45,timer:null,spawnT:null};
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv" id="ct-sc">0</div><div class="sl">${L==='kk'?'Ұстады':'Поймал'}</div></div>
+      <div class="si"><div class="sv" id="ct-ms">0/5</div><div class="sl">${L==='kk'?'Жіберді':'Пропустил'}</div></div>
+      <div class="si"><div class="sv">🪙45</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--tx2);text-align:center;font-weight:600">
+      🧺 ${L==='kk'?'Тәттілерді ұста! Улыны болдырма! ☠️':'Лови сладости! Избегай яда! ☠️'}
+    </div>
+    <div class="catch-arena" id="catch-arena" ontouchmove="ctTouch(event)" onmousemove="ctMouse(event)">
+      <!-- clouds -->
+      <div style="position:absolute;top:10px;left:10px;font-size:28px;opacity:.7">☁️</div>
+      <div style="position:absolute;top:5px;right:20px;font-size:22px;opacity:.6">☁️</div>
+      <div class="catch-basket" id="ct-basket" style="left:45%">🧺</div>
+    </div>
+    <div class="catch-score-big">
+      🍬 ${L==='kk'?'Ұстаған:':'Поймано:'} <span id="ct-big">0</span>
+    </div>`;
+  const arena=$('catch-arena');
+  CATCH.spawnT = setInterval(()=>{ if(CATCH.active) spawnItem(arena); }, 1200);
+}
+function ctMouse(e){ const a=$('catch-arena'); if(!a) return; const r=a.getBoundingClientRect(); CATCH.bx=Math.max(5,Math.min(85,(e.clientX-r.left)/r.width*100)); updBasket(); }
+function ctTouch(e){ e.preventDefault(); const a=$('catch-arena'); if(!a) return; const r=a.getBoundingClientRect(); CATCH.bx=Math.max(5,Math.min(85,(e.touches[0].clientX-r.left)/r.width*100)); updBasket(); }
+function updBasket(){ const b=$('ct-basket'); if(b) b.style.left=CATCH.bx+'%'; }
+const GOOD=['🍬','🍫','🍭','🧁','🍰','🍪'];
+const BAD=['☠️','🌶️','💀'];
+function spawnItem(arena){
+  if(!CATCH.active) return;
+  const isGood=Math.random()>.3, em=isGood?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  const el=document.createElement('div');
+  el.className='catch-item'; el.textContent=em; el.dataset.good=isGood;
+  el.style.left=Math.random()*85+5+'%'; el.style.fontSize='28px';
+  const dur=2500+Math.random()*1500;
+  el.style.animation=`fall ${dur}ms linear forwards`;
+  arena.appendChild(el); CATCH.items.push(el);
+  setTimeout(()=>{
+    if(!CATCH.active) return;
+    const basket=$('ct-basket'); if(!basket) return;
+    const er=el.getBoundingClientRect(), br=basket.getBoundingClientRect();
+    const hit = er.bottom >= br.top && er.top <= br.bottom && er.right >= br.left && er.left <= br.right;
+    if(hit){
+      if(isGood){ CATCH.score++; sndPop(); set('ct-sc',CATCH.score); set('ct-big',CATCH.score); }
+      else{ CATCH.misses++; sndNo(); set('ct-ms',`${CATCH.misses}/5`); }
+    } else if(isGood){
+      CATCH.misses++; set('ct-ms',`${CATCH.misses}/5`);
+    }
+    el.remove();
+    if(CATCH.misses>=5 || CATCH.score>=15){ stopCatch(); gWin('catch',45); }
+  }, dur);
+}
+function stopCatch(){ CATCH.active=false; clearInterval(CATCH.spawnT); }
+
+// ══════════════════════════════════════
+// GAME 8: SPELL — write the word
+// ══════════════════════════════════════
+const SPELL={
+  kk:[{emoji:'🐪',word:'БОТА',hint:'верблюжонок'},{emoji:'🦁',word:'АРЫСТАН',hint:'арыстан'},
+      {emoji:'🐘',word:'ПІЛ',hint:'піл'},{emoji:'🦅',word:'БҮРКІТ',hint:'бүркіт'},
+      {emoji:'🐺',word:'ҚАСҚЫР',hint:'қасқыр'}],
+  ru:[{emoji:'🐪',word:'БОТА',hint:'верблюжонок'},{emoji:'🦁',word:'ЛЕВ',hint:'лев'},
+      {emoji:'🐘',word:'СЛОН',hint:'слон'},{emoji:'🦅',word:'ОРЁЛ',hint:'орёл'},
+      {emoji:'🐺',word:'ВОЛК',hint:'волк'}]
+};
+let SPELS={};
+function bSpell(c){ SPELS={i:0,sc:0,data:SPELL[S.lang],typed:[]}; rSpell(c); }
+function rSpell(c){
+  const q=SPELS.data[SPELS.i], L=S.lang, letters=shuffle(q.word.split(''));
+  // add a few extra wrong letters
+  const extra='АБВГДЕЖЗИЙКЛ'.split('').filter(l=>!q.word.includes(l));
+  const pool=shuffle([...q.word.split(''),...shuffle(extra).slice(0,3)]);
+  SPELS.typed=[];
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${SPELS.i+1}/${SPELS.data.length}</div><div class="sl">${L==='kk'?'Сурет':'Картинка'}</div></div>
+      <div class="si"><div class="sv">${SPELS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙30</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="spell-word">
+      <div class="spell-hint">${q.emoji}</div>
+      <div style="font-size:12px;color:var(--tx2);font-weight:600">${q.hint}</div>
+      <div class="spell-blanks" id="sp-blanks">
+        ${q.word.split('').map((_,i)=>`<div class="spell-blank" id="sp-b${i}"> </div>`).join('')}
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--tx2);text-align:center;font-weight:600">
+      👇 ${L==='kk'?'Әріптерді дұрыс ретпен бас':'Нажимай буквы в правильном порядке'}
+    </div>
+    <div class="spell-letters" id="sp-letters">
+      ${pool.map((l,i)=>`<button class="spell-lbtn" id="spl-${i}" onclick="spTap(this,'${l}','${q.word}')">${l}</button>`).join('')}
+      <button class="spell-lbtn spell-del" onclick="spDel('${q.word}')">⌫</button>
+    </div>`;
+}
+function spTap(el,l,word){
+  if(el.classList.contains('used')) return; sndClick();
+  SPELS.typed.push({l,el}); el.classList.add('used');
+  const idx=SPELS.typed.length-1;
+  const blank=document.getElementById('sp-b'+idx);
+  if(blank){ blank.textContent=l; blank.classList.add('filled'); }
+  if(SPELS.typed.length===word.length){
+    const typed=SPELS.typed.map(t=>t.l).join('');
+    if(typed===word){ sndOk(); SPELS.sc++; toast(T('correct')); setTimeout(()=>{ SPELS.i++; if(SPELS.i>=SPELS.data.length) gWin('spell',30); else rSpell($('gbody')); },800); }
+    else{ sndNo(); toast(T('wrong'),'er'); setTimeout(()=>spReset(word),600); }
+  }
+}
+function spDel(word){ if(!SPELS.typed.length) return; const last=SPELS.typed.pop(); last.el.classList.remove('used'); const idx=SPELS.typed.length; const b=document.getElementById('sp-b'+idx); if(b){b.textContent=' ';b.classList.remove('filled');} sndClick(); }
+function spReset(word){ SPELS.typed=[]; document.querySelectorAll('.spell-lbtn').forEach(b=>b.classList.remove('used')); word.split('').forEach((_,i)=>{ const b=document.getElementById('sp-b'+i); if(b){b.textContent=' ';b.classList.remove('filled');} }); }
+
+// ══════════════════════════════════════
+// GAME 9: SORT
+// ══════════════════════════════════════
+const SORTS={
+  kk:{z1:{name:'🍎 Жемістер',color:'#4CAF50',items:['🍎','🍊','🍋','🍇','🍓']},
+      z2:{name:'🦁 Жануарлар',color:'#FF9800',items:['🦁','🐘','🐺','🦒','🐆']},
+      all:['🍎','🍊','🍋','🍇','🍓','🦁','🐘','🐺','🦒','🐆']},
+  ru:{z1:{name:'🍎 Фрукты',color:'#4CAF50',items:['🍎','🍊','🍋','🍇','🍓']},
+      z2:{name:'🦁 Животные',color:'#FF9800',items:['🦁','🐘','🐺','🦒','🐆']},
+      all:['🍎','🍊','🍋','🍇','🍓','🦁','🐘','🐺','🦒','🐆']}
+};
+let SORT={};
+function bSort(c){
+  const L=S.lang, data=SORTS[L];
+  SORT={z1items:[],z2items:[],correct:0,total:data.all.length,data};
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv" id="so-c">0/${data.all.length}</div><div class="sl">${L==='kk'?'Орналасты':'Размещено'}</div></div>
+      <div class="si"><div class="sv" id="so-ok">0</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙35</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--tx2);text-align:center;font-weight:600">
+      👇 ${L==='kk'?'Заттарды тиісті топқа сүйреп тастаңыз немесе тап!':'Перетащи или нажми на предмет, затем выбери группу!'}
+    </div>
+    <div class="sort-zones">
+      <div class="sort-zone" id="sz1" ondragover="event.preventDefault();$('sz1').classList.add('dov')" ondragleave="$('sz1').classList.remove('dov')" ondrop="sortDrop(event,1)">
+        <div class="sort-zone-title" style="color:${data.z1.color}">${data.z1.name}</div>
+        <div class="sort-items" id="sz1-items"></div>
+      </div>
+      <div class="sort-zone" id="sz2" ondragover="event.preventDefault();$('sz2').classList.add('dov')" ondragleave="$('sz2').classList.remove('dov')" ondrop="sortDrop(event,2)">
+        <div class="sort-zone-title" style="color:${data.z2.color}">${data.z2.name}</div>
+        <div class="sort-items" id="sz2-items"></div>
+      </div>
+    </div>
+    <div class="sort-items" id="sort-pool" style="justify-content:center;gap:8px;flex-wrap:wrap;padding:8px">
+      ${shuffle(data.all).map(e=>`<div class="sort-chip" draggable="true" id="sc-${e}" ondragstart="event.dataTransfer.setData('e','${e}');sndClick()" onclick="sortTap('${e}')">${e}</div>`).join('')}
+    </div>`;
+}
+let sortSel=null;
+function sortTap(e){ sndClick(); if(!sortSel){ sortSel=e; const el=$('sc-'+e); if(el)el.style.border='3px solid var(--o)'; toast(S.lang==='kk'?'Тобын таңда 👆':'Выбери группу 👆','info'); } }
+function sortDrop(ev,zone){ ev.preventDefault(); $('sz'+zone).classList.remove('dov'); const e=ev.dataTransfer.getData('e'); placeSortItem(e,zone); }
+function placeSortItem(e,zone){
+  const data=SORT.data; const chip=$('sc-'+e); if(!chip) return;
+  const isCorrect=(zone===1&&data.z1.items.includes(e))||(zone===2&&data.z2.items.includes(e));
+  chip.remove(); sortSel=null;
+  const target=$('sz'+zone+'-items');
+  if(target){ const el=document.createElement('div'); el.className='sort-chip'; el.textContent=e; el.style.fontSize='22px'; if(isCorrect){el.style.borderColor='var(--g)';SORT.correct++;} else el.style.borderColor='var(--r)'; target.appendChild(el); }
+  SORT.z1items.push(e);
+  $('sz'+zone).classList.remove('dov');
+  const total=data.all.length, placed=total-document.querySelectorAll('#sort-pool .sort-chip').length;
+  set('so-c',`${placed}/${total}`); set('so-ok',SORT.correct);
+  if(isCorrect) sndOk(); else sndNo();
+  if(placed>=total) setTimeout(()=>gWin('sort',35),600);
+}
+
+// Tap-to-place for sort
+document.addEventListener('click', e=>{
+  if(sortSel && e.target.closest('.sort-zone')){
+    const zone=e.target.closest('.sort-zone').id==='sz1'?1:2;
+    placeSortItem(sortSel,zone); sortSel=null;
+  }
+});
+
+// ══════════════════════════════════════
+// GAME 10: FIND
+// ══════════════════════════════════════
+const FINDQ={
+  kk:[{target:'🐪',pool:['🐘','🦒','🐪','🦁','🐆','🐋','🦊','🐺','🦓','🐻','🐸','🦅'],hint:'Боталы верблюдті тап!'},
+      {target:'🏔️',pool:['🌊','🏜️','🏔️','🌋','🏕️','🌿','🌲','🏝️','⛰️','🌾','🌅','🌄'],hint:'Тауды тап!'},
+      {target:'⭐',pool:['🌙','☀️','⭐','🌈','☁️','⛅','🌟','💫','✨','🌠','🌌','🎑'],hint:'Жұлдызды тап!'},
+      {target:'🍬',pool:['🍎','🍫','🍬','🧁','🍩','🥕','🍰','🍭','🍪','🥦','🥗','🍕'],hint:'Тәттіні тап!'},
+      {target:'🦅',pool:['🐦','🦅','🦆','🐧','🦜','🦢','🦩','🐓','🦃','🦚','🦉','🐤'],hint:'Бүркітті тап!'}],
+  ru:[{target:'🐪',pool:['🐘','🦒','🐪','🦁','🐆','🐋','🦊','🐺','🦓','🐻','🐸','🦅'],hint:'Найди верблюжонка!'},
+      {target:'🏔️',pool:['🌊','🏜️','🏔️','🌋','🏕️','🌿','🌲','🏝️','⛰️','🌾','🌅','🌄'],hint:'Найди гору!'},
+      {target:'⭐',pool:['🌙','☀️','⭐','🌈','☁️','⛅','🌟','💫','✨','🌠','🌌','🎑'],hint:'Найди звезду!'},
+      {target:'🍬',pool:['🍎','🍫','🍬','🧁','🍩','🥕','🍰','🍭','🍪','🥦','🥗','🍕'],hint:'Найди конфету!'},
+      {target:'🦅',pool:['🐦','🦅','🦆','🐧','🦜','🦢','🦩','🐓','🦃','🦚','🦉','🐤'],hint:'Найди орла!'}]
+};
+let FS={};
+function bFind(c){ FS={i:0,sc:0,data:FINDQ[S.lang],found:false}; rFind(c); }
+function rFind(c){
+  const q=FS.data[FS.i], L=S.lang;
+  const pool=shuffle([...q.pool]);
+  FS.found=false;
+  c.innerHTML=`
+    <div class="sbar">
+      <div class="si"><div class="sv">${FS.i+1}/${FS.data.length}</div><div class="sl">${L==='kk'?'Деңгей':'Уровень'}</div></div>
+      <div class="si"><div class="sv">${FS.sc}</div><div class="sl">${L==='kk'?'Дұрыс':'Правильно'}</div></div>
+      <div class="si"><div class="sv">🪙45</div><div class="sl">${L==='kk'?'Сыйлық':'Награда'}</div></div>
+    </div>
+    <div class="find-target">
+      🔍 ${q.hint}<br>
+      <span style="font-size:42px">${q.target}</span>
+    </div>
+    <div class="find-scene">
+      <div class="find-items">
+        ${pool.map(e=>`<div class="find-item" onclick="findTap(this,'${e}','${q.target}')">${e}</div>`).join('')}
+      </div>
+    </div>`;
+}
+function findTap(el,e,target){
+  if(FS.found) return; sndClick();
+  if(e===target){
+    FS.found=true; el.classList.add('ok'); FS.sc++; sndOk(); toast(T('correct'));
+    document.querySelectorAll('.find-item').forEach(i=>i.style.pointerEvents='none');
+    setTimeout(()=>{ FS.i++; if(FS.i>=FS.data.length) gWin('find',45); else rFind($('gbody')); },800);
+  } else { el.classList.add('no'); sndNo(); setTimeout(()=>el.classList.remove('no'),400); }
+}
+
+// ══════════════════════════════════════
+// WIN + CONFETTI
+// ══════════════════════════════════════
+function spawnConfetti(){
+  const colors=['#FF6B35','#FFD93D','#06D6A0','#4ECDC4','#C77DFF','#FF6B6B','#74B9FF'];
+  for(let i=0;i<30;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${colors[i%colors.length]};border-radius:${Math.random()>.5?'50%':'2px'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.5}s`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4500);
+  }
+}
+
+function gWin(gameId, coins){
+  if(CATCH.spawnT) clearInterval(CATCH.spawnT);
+  S.done[gameId]=true; addC(coins,false); sndWin(); spawnConfetti();
+  S.smins += Math.floor(Math.random()*5)+3;
+  const L=S.lang, fact=FACTS[L][Math.floor(Math.random()*FACTS[L].length)];
+  set('w-c',coins); set('w-fl',T('wFL')); set('w-ft',fact);
+  set('w-ttl',T('wT')); set('w-cont',T('wCont')); set('w-shop',T('wShop'));
+  const ws=$('w-sub'); if(ws) ws.textContent=S.name?(L==='kk'?`${S.name}, сен тамаша!`:`${S.name}, ты молодец!`):'';
+  updProg(); show('v-win');
+}
+
+// ══════════════════════════════════════
+// SHOP
+// ══════════════════════════════════════
+function gShop(){ renderShop(); updC(); show('v-shop'); sndClick(); }
+function renderShop(){
+  const g=$('sh-grid'); if(!g) return; const L=S.lang;
+  g.innerHTML=SHOP[L].map(item=>`
+    <div class="shi">
+      <div class="shi-icon">${item.i}</div>
+      <div class="shi-name">${item.n}</div>
+      <div class="shi-price">🪙 ${item.p}</div>
+      <div class="shi-disc">${item.d}</div>
+      <button class="shi-btn" onclick="buyCoup(${item.p})" ${S.coins<item.p?'disabled':''}>
+        ${S.coins>=item.p?(L==='kk'?'Алу':'Получить'):(L==='kk'?'Жетіспейді':'Мало монет')}</button>
+    </div>`).join('');
+}
+function buyCoup(p){ if(S.coins<p)return; S.coins-=p; updC(); renderShop(); sndCoin();
+  $('coup-code').textContent='BOTA-'+Math.floor(1000+Math.random()*9000);
+  $('coup-modal').classList.remove('hid');
+}
+function clCoup(){ $('coup-modal').classList.add('hid'); }
+
+// ══════════════════════════════════════
+// PARENT MODE
+// ══════════════════════════════════════
+function gPar(){ $('pin-modal').classList.remove('hid'); S.pinIn=''; updPD(); sndClick(); }
+function renderPar(){
+  const L=S.lang;
+  set('sv-n',S.name||'—'); set('sv-a',S.age?(S.age+' '+(L==='kk'?'жас':'лет')):'—');
+  set('sv-c',S.coins+' 🪙'); set('sv-g',Object.keys(S.done).length+'/10');
+  set('sv-tm',S.smins+' '+(L==='kk'?'мин':'мин')); updTmrD();
+  const be=$('par-bdg'); if(be){
+    const d=Object.keys(S.done).length, bs=[L==='kk'?'🌟 Бастаушы':'🌟 Начинающий'];
+    if(d>=1) bs.push(L==='kk'?'🔍 Зерттеуші':'🔍 Исследователь');
+    if(d>=4) bs.push(L==='kk'?'🏆 Чемпион':'🏆 Чемпион');
+    if(d>=8) bs.push(L==='kk'?'🌍 Ұлы Саяхатшы':'🌍 Великий Путешественник');
+    be.innerHTML=bs.map(b=>`<div class="badge">${b}</div>`).join('');
+  }
+  const ee=$('par-edu'); if(ee){
+    const el=EDU[L].filter(e=>S.done[e.g]);
+    ee.innerHTML=el.length?el.map(e=>`<div style="background:var(--bg2);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700">✅ ${e.t}</div>`).join('')
+      :`<div style="font-size:12px;color:var(--tx2)">${L==='kk'?'Әлі ойын өтпеді':'Ещё не сыграно'}</div>`;
+  }
+}
+function chgT(d){ S.tlimit=Math.max(10,Math.min(120,S.tlimit+d)); updTmrD(); sndClick(); }
+function updTmrD(){ const e=$('tmrv'); if(e) e.textContent=S.tlimit+' '+(S.lang==='kk'?'мин':'мин'); }
+
+// PIN
+function pi(k){
+  if(k==='x'){ $('pin-modal').classList.add('hid'); S.pinIn=''; updPD(); return; }
+  if(k==='d'){ S.pinIn=S.pinIn.slice(0,-1); updPD(); return; }
+  if(S.pinIn.length>=4) return;
+  S.pinIn+=k; sndClick(); updPD();
+  if(S.pinIn.length===4){
+    setTimeout(()=>{
+      if(S.pinIn===S.pin){ $('pin-modal').classList.add('hid'); S.pinIn=''; updPD(); renderPar(); show('v-parent'); }
+      else{ set('pin-e',S.lang==='kk'?'PIN қате!':'Неверный PIN!'); sndNo(); S.pinIn=''; updPD(); setTimeout(()=>set('pin-e',''),2000); }
+    },200);
+  }
+}
+function updPD(){ for(let i=0;i<4;i++){ const d=$('p'+i); if(d) d.classList.toggle('f',i<S.pinIn.length); } }
+
+// SESSION TIMER
+setInterval(()=>{
+  S.ssec++;
+  if(S.ssec%60===0) S.smins++;
+  const lim=S.tlimit*60, pct=Math.min(100,S.ssec/lim*100);
+  const bar=$('pbar');
+  if(bar){ bar.style.width=(100-pct)+'%'; bar.style.background=pct>80?'var(--r)':pct>55?'var(--y)':'var(--o)'; }
+  if(S.ssec===lim) toast(S.lang==='kk'?'⏰ Уақыт аяқталды! Ертең жалғастырамыз!':'⏰ Время вышло! Продолжим завтра!');
+},1000);
+
+// INIT
+applyL();
+</script>
+</body>
+</html>
